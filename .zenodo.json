@@ -1,0 +1,15 @@
+{
+  "title": "Unconditional Quantitative Two-Term Weyl Laws on Smooth Bounded Euclidean Domains",
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-15",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
+    {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
+  ],
+  "description": "<p>For smooth bounded Euclidean domains of dimension at least two, finite-order nondegeneracy of regular billiard returns implies that the interior data admitting any periodic generalized ray have outer Liouville measure zero. We deduce two-term counting laws for the scalar Laplacian, polyharmonic operators, plates, Hodge and Maxwell problems, mixed isotropic elasticity and Stokes flow with Navier friction.</p><p>For Dirichlet and Neumann boundary conditions we bound the sharp remainder by a weighted volume of near returns up to logarithmic time. A collar estimate includes paths that pass close to the boundary without touching it. A finite reflection jet obstruction gives a divergent saving computable from signed-distance derivative bounds. On real-analytic convex domains a separate argument gives a saving of the square root of the triple logarithm of frequency, or the full triple logarithm under positive curvature.</p>",
+  "keywords": ["Weyl law", "spectral asymptotics", "Euclidean billiards", "generalized bicharacteristics", "Tauberian estimates", "boundary value problems"]
+}
