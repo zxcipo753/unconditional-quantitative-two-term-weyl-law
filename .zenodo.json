@@ -1,6 +1,6 @@
 {
   "title": "Unconditional Quantitative Two-Term Weyl Laws on Smooth Bounded Euclidean Domains",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-15",
@@ -10,6 +10,6 @@
     {"name": "Peng, Qian", "orcid": "0009-0009-2486-2485"},
     {"name": "Wu, Peiwei", "orcid": "0009-0008-3096-1669"}
   ],
-  "description": "<p>For smooth bounded Euclidean domains of dimension at least two, finite-order nondegeneracy of regular billiard returns implies that the interior data admitting any periodic generalized ray have outer Liouville measure zero. We deduce two-term counting laws for the scalar Laplacian, polyharmonic operators, plates, Hodge and Maxwell problems, mixed isotropic elasticity and Stokes flow with Navier friction.</p><p>For Dirichlet and Neumann boundary conditions we bound the sharp remainder by a weighted volume of near returns up to logarithmic time. A collar estimate includes paths that pass close to the boundary without touching it. A finite reflection jet obstruction gives a divergent saving computable from signed-distance derivative bounds. On real-analytic convex domains a separate argument gives a saving of the square root of the triple logarithm of frequency, or the full triple logarithm under positive curvature.</p>",
-  "keywords": ["Weyl law", "spectral asymptotics", "Euclidean billiards", "generalized bicharacteristics", "Tauberian estimates", "boundary value problems"]
+  "description": "<p>For smooth bounded Euclidean domains of dimension at least two, finite-order nondegeneracy of regular billiard returns implies that the interior data admitting any periodic generalized ray have outer Liouville measure zero. We deduce two-term counting laws for the scalar Laplacian, polyharmonic operators, plates, Hodge and Maxwell problems, mixed isotropic elasticity and Stokes flow with Navier friction.</p><p>A first variation reduces spatial loops to periodic trajectories up to a null set. For Dirichlet and smooth real Robin conditions on separate boundary components, including Neumann data, we prove a weighted two-term local Weyl law and a pointwise remainder o(λ<sup>d−1</sup>) at almost every interior point. The center of the Dirichlet unit three-ball shows why exceptional points are necessary.</p><p>For Dirichlet and Neumann boundary conditions we bound the sharp remainder by a weighted volume of near returns up to logarithmic time. A collar estimate includes paths that pass close to the boundary without touching it. A finite reflection jet obstruction gives a divergent saving computable from signed-distance derivative bounds. On real-analytic convex domains a separate argument gives a saving of the square root of the triple logarithm of frequency, or the full triple logarithm under positive curvature.</p><p>At prescribed period q, we construct positively curved tables with return maps tangent to the identity to high order. In dimension two the first nonzero Taylor degree can be q−1. In dimension three it can be at least ⌊√q⌋−1 for q ≥ 9. These give lower bounds on the uniform finite-jet obstruction order.</p>",
+  "keywords": ["Weyl law", "spectral asymptotics", "Euclidean billiards", "generalized bicharacteristics", "Tauberian estimates", "boundary value problems", "local Weyl law", "periodic trajectories"]
 }

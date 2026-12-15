@@ -225,6 +225,112 @@ def robin():
     print('Robin determinants, shifts and harmonic thresholds: passed.')
 
 
+def continuous_phase():
+    """Lift arg(iR) on the unit-energy semicircle, including both endpoints."""
+    steps = 2500
+    largest = 0.
+    for m in range(1, 17):
+        modes = [cexp(2j*pi*j/m) for j in range(1, m)]
+        previous = None
+        for i in range(steps+1):
+            angle = i*pi/(2*steps)
+            r, k = (0., 1.) if i == steps else (cos(angle), sin(angle))
+            roots = [csqrt(r*r-mode) for mode in modes]
+            value = -1j
+            for root in roots:
+                value *= (root-1j*k)/(root+1j*k)
+            near(abs(value), 1., 'unit reflection')
+            if previous is None:
+                lifted = atan2(value.imag, value.real)
+                near(lifted, -pi/2, 'threshold phase')
+                near(lifted/(2*pi), -.25, 'threshold shift')
+            else:
+                ratio = value/previous
+                increment = atan2(ratio.imag, ratio.real)
+                require(abs(increment) < pi/4, ('phase sampling', m, i))
+                lifted += increment
+            previous = value
+            expected = -pi/2 - 2*sum(catan(k/root).real for root in roots)
+            largest = max(largest, abs(lifted-expected))
+            require(abs(lifted-expected) < 2e-11, ('continuous phase', m, i))
+        near(lifted/(2*pi), -m/4, ('normal-incidence shift', m))
+    print('Unwrapped phases m=1..16, largest discrepancy %.3g radians.' % largest)
+
+
+def ball_center():
+    # Strip a common factor pi at frequency k*pi. Accumulate individual
+    # normalized radial masses independently of the cubic sum formula.
+    count = F(0)
+    for k in range(1, 1001):
+        left = count
+        count += F(k*k, 2)
+        leading = F(k**3, 6)
+        for side, value in ((-1, left), (1, count)):
+            require(value-leading == side*F(k*k, 4)+F(k, 12),
+                    ('ball center one-sided remainder', k, side))
+        require(count-left == F(k*k, 2), ('ball center jump', k))
+    print('Exact one-sided values and jumps at the center of the unit three-ball passed.')
+
+
+def loop_differentials():
+    """Differentiate actual impacts in a unit ball, including the last projection."""
+    def dot(a, b):
+        return sum(u*v for u, v in zip(a, b))
+
+    def plus(a, b, scale=1):
+        return tuple(u+scale*v for u, v in zip(a, b))
+
+    for dim in (2, 3, 4):
+        zero = (F(0),)*dim
+        basis = [tuple(F(i == j) for i in range(dim)) for j in range(dim)]
+        for a, b in ((F(1), F(0)), (F(3, 5), F(4, 5)), (F(5, 13), F(12, 13))):
+            v = (a, b) + zero[2:]
+            length = F(1, 3)
+            x0 = plus(basis[0], v, -length)
+            require(dot(x0, x0) < 1, 'interior source')
+            tangents = [(-b, a)+zero[2:]]+basis[2:]
+            initial = [(e, zero) for e in basis]+[(zero, e) for e in tangents]
+            p, u = x0, v
+            variations = [(dx, dv, F(0)) for dx, dv in initial]
+            nonzero_correction = False
+            for q in range(1, 7):
+                hit = plus(p, u, length)
+                incidence = dot(hit, u)
+                after = plus(u, hit, -2*incidence)
+                require(dot(hit, hit) == 1 and incidence == a and dot(after, after) == 1,
+                        ('transverse hit', dim, q))
+                gap = plus(x0, hit, -1)
+                s = dot(gap, after)
+                defect = plus(plus(hit, after, s), x0, -1)
+                require(dot(defect, after) == 0, 'last projection')
+                if b == 0 and q == 1:
+                    require(after == plus(zero, v, -1) and defect == zero and s > 0,
+                            'one-hit retracing loop')
+                updated, columns = [], []
+                for (dx, dv), (dp, du, total) in zip(initial, variations):
+                    free = plus(dp, du, length)
+                    dl = -dot(hit, free)/incidence
+                    dhit = plus(free, u, dl)
+                    da = dot(dhit, u)+dot(hit, du)
+                    dout = plus(plus(du, hit, -2*da), dhit, -2*incidence)
+                    require(dot(hit, dhit) == dot(after, dout) == 0, 'linearized constraints')
+                    ds = dot(plus(dx, dhit, -1), after)+dot(gap, dout)
+                    dF = plus(plus(plus(dhit, dx, -1), after, ds), dout, s)
+                    correction = dot(defect, dout)
+                    nonzero_correction |= correction != 0
+                    require(total+dl+ds == dot(plus(after, v, -1), dx)-correction,
+                            ('length one-form', dim, q))
+                    updated.append((dhit, dout, total+dl))
+                    columns.append((dx, plus(dout, dv, -1), dF, dout))
+                for dx, dw, df, du in columns:
+                    for dx2, dw2, df2, du2 in columns:
+                        require(dot(dw, dx2)-dot(dw2, dx) == dot(df, du2)-dot(df2, du),
+                                ('loop two-form', dim, q))
+                p, u, length, variations = hit, after, 2*a, updated
+            require(b == 0 or nonzero_correction, 'off-loop correction was never exercised')
+    print('Rational first variations and exterior two-forms in ball dimensions 2..4 passed.')
+
+
 def polyharmonic():
     for m in range(1, 9):
         for r in (.03, .37, .81, .996):
@@ -309,6 +415,9 @@ def main():
     constants()
     robin()
     polyharmonic()
+    continuous_phase()
+    ball_center()
+    loop_differentials()
     benchmark()
     hemispheres()
     print('PASS (%.3f seconds). Finite checks only.' % (perf_counter()-start))

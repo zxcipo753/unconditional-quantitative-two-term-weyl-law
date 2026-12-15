@@ -10,7 +10,7 @@ authors:
   - family-names: Wu
     given-names: Peiwei
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.0.0"
+version: "2.0.0"
 date-released: "2026-12-15"
 repository-code: "https://github.com/zxcipo753/unconditional-quantitative-two-term-weyl-law"
 license: CC-BY-4.0

@@ -18,9 +18,10 @@ ORDER = 3
 
 
 class Poly:
-    """Q[i][t,x,y] modulo i^2+1 and t^(ORDER+1). t is sqrt(h)."""
+    """Q[i][t,x,y] modulo i^2+1 and t^(order+1). For packets t is sqrt(h)."""
 
-    def __init__(self, value=0):
+    def __init__(self, value=0, order=ORDER):
+        self.order = order
         if isinstance(value, dict):
             self.c = {key: v for key, v in value.items() if v}
         else:
@@ -28,14 +29,15 @@ class Poly:
 
     def __add__(self, other):
         out = self.c.copy()
-        for key, v in aspoly(other).c.items():
+        other = aspoly(other)
+        for key, v in other.c.items():
             out[key] = out.get(key, 0) + v
-        return Poly(out)
+        return Poly(out, max(self.order, other.order))
 
     __radd__ = __add__
 
     def __neg__(self):
-        return Poly({key: -v for key, v in self.c.items()})
+        return Poly({key: -v for key, v in self.c.items()}, self.order)
 
     def __sub__(self, other):
         return self + (-other)
@@ -48,11 +50,11 @@ class Poly:
         other = aspoly(other)
         for (k, a, b, j), v in self.c.items():
             for (l, c, d, m), u in other.c.items():
-                if k + l > ORDER:
+                if k + l > max(self.order, other.order):
                     continue
                 key = (k+l, a+c, b+d, (j+m) % 2)
                 out[key] = out.get(key, 0) + (-v if j+m == 2 else v) * u
-        return Poly(out)
+        return Poly(out, max(self.order, other.order))
 
     __rmul__ = __mul__
 
@@ -245,6 +247,80 @@ def check_interpolation():
     print("PASS  exact divided differences, interpolation factors, grid ranks")
 
 
+def hexagon_return(quartic):
+    """Taylor coefficients of six actual flights, in a rotating frame.
+
+    A point has Cartesian coordinates (1-v, sqrt(3)*u), so squared lengths
+    use diag(3,1) in (u,v). The table has curvature 3/4 at u=0. Encode
+    arbitrary inputs as u=t*x and velocity (1/2,1/2+t*y), without normalizing.
+    """
+    def wall(u):
+        return F(9, 8)*u**2 + quartic*u**4
+
+    u0 = Poly((t*x).c, order=5)
+    w = Poly((t*y).c, order=5)
+    u, du, dv = u0, Poly(F(1, 2)), F(1, 2)+w
+    for i in range(6):
+        # Change to the next vertex's frame by a clockwise 60 degree turn.
+        v = wall(u)
+        a, b = F(1, 2)*(u+v-1), F(1, 2)*(1+v-3*u)
+        du, dv = F(1, 2)*(du+dv), F(1, 2)*(dv-3*du)
+        # Solve b+length*dv = wall(a+length*du) one degree at a time.
+        # At the central chord length 1 the scalar derivative is -1/2.
+        length = Poly(1)
+        for _ in range(5):
+            length += 2*(b+length*dv-wall(a+length*du))
+        u = a+length*du
+        check(not (b+length*dv-wall(u)).c, ("hexagon impact", i))
+        slope = F(9, 4)*u + 4*quartic*u**3
+        z = F(1, 3)*slope**2
+        inv = 1-z+z**2
+        check(not (inv*(1+z)-1).c, "normal denominator")
+        scale = 2*(dv-slope*du)*inv
+        du, dv = du+F(1, 3)*slope*scale, dv-scale
+        check(not (3*du**2+dv**2-(1+w+w**2)).c, ("reflected speed", i))
+    # The final direction agrees iff its determinant with the initial one is zero.
+    return u-u0, dv-(1+2*w)*du
+
+
+def check_prescribed_periods():
+    # No aliases below the digit bound. Only the central binomial term
+    # survives the cyclic average of each even wall monomial.
+    for m, bound in ((1, 48), (2, 13), (3, 7), (4, 5)):
+        for r in range(3, bound+1):
+            frequencies = [r**j for j in range(m)]
+            for q in {r**m, (r+1)**m-1}:
+                check(all(0 < 2*k < q for k in frequencies), "elliptic block")
+                for e in product(range(1-r, r), repeat=m):
+                    if 0 < sum(map(abs, e)) < r:
+                        check(dot(e, frequencies) % q != 0, ("resonance", m, q, e))
+                for b in product(range((r+1)//2), repeat=m):
+                    degree = 2*sum(b)
+                    if not 4 <= degree < r:
+                        continue
+                    average = {}
+                    for powers in product(*(range(2*j+1) for j in b)):
+                        e = tuple(2*(k-j) for k, j in zip(powers, b))
+                        if dot(e, frequencies) % q == 0:
+                            mass = F(1, 2**degree)
+                            for k, j in zip(powers, b):
+                                mass *= comb(2*j, k)
+                            average[powers] = mass
+                    target = F(1)
+                    for j in b:
+                        target *= F(comb(2*j, j), 4**j)
+                    check(average == {b: target} and target > 0, "diagonal average")
+
+    base, shifted = hexagon_return(F(0)), hexagon_return(F(1))
+    key = (3, 3, 0, 0)
+    c0, c1 = (pair[0].c[key] for pair in (base, shifted))
+    check(c0 != c1, "wall coefficient acts on cubic return")
+    quartic = -c0/(c1-c0)
+    for diff in hexagon_return(quartic):
+        check(diff.c and {key[0] for key in diff.c} == {5}, "full hexagon return order")
+    print("PASS  cyclic averages and exact bivariate six-hit return, quartic", quartic)
+
+
 def check_time_and_rate():
     # Dyadic sum for the reciprocal stopping time with the C(1+u)^2/L^2 bound normalized to C=1.
     for j in range(1, 24):
@@ -299,5 +375,6 @@ if __name__ == "__main__":
     check_interpolation()
     check_time_and_rate()
     check_two_hit_test()
+    check_prescribed_periods()
     print("All finite checks passed. No PDE, general jet infeasibility or novelty claim is certified.")
 

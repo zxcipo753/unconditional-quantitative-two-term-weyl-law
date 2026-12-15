@@ -8,8 +8,8 @@ import sys
 def main():
     root = Path(__file__).resolve().parent
     for filename, summary in (
-        ("verify_weyl.py", "Weyl coefficients, boundary identities and model spectra"),
-        ("verify_remainder.py", "Reflection jets, chords, interpolation and rate bounds"),
+        ("verify_weyl.py", "Weyl coefficients, unwrapped phases, ball jumps, loops and model spectra"),
+        ("verify_remainder.py", "Packet and return jets, cyclic averages, interpolation and rate bounds"),
     ):
         command = [sys.executable, "-I", "-B", "-W", "error", "-O", str(root / filename)]
         result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
