@@ -369,8 +369,189 @@ def check_two_hit_test():
     print("PASS  two-hit first jets and exterior form in dimensions 2 to 9, box margins")
 
 
+def check_mixed_trace():
+    """Two rotating boundary rows, cubic in sqrt(h), over the Gaussian rationals."""
+    # Dirichlet vector (1, z), Robin vector (-z, 1) on x'=t*x.
+    # sigma*sqrt(1+phi'^2) = 2/3 - x'/4. Work with unnormalized rows.
+    coeff = [F(2, 3), F(-1, 5), F(1, 7), F(1, 11)]
+    u, normal = F(3, 5), F(4, 5)
+    z = t*x + F(1, 7)*t**2*x*x
+    factor = I*t**2*(F(2, 3) - F(1, 4)*t*x)
+    v, w = x-(u/normal)*y, -F(1, 2)/normal*y
+    phase = -2*normal*coeff[0]*v*v
+    inc = (1+x+t*y, 2+I*x+y+t*x*y)
+
+    def rows(n, ph, packet):
+        a, b = (boundary_operator((u, n), ph, c, False, coeff) for c in packet)
+        c, d = (boundary_operator((u, n), ph, v0, True, coeff) for v0 in packet)
+        return a+z*b, d-z*c+factor*(b-z*a), b-z*a
+
+    left = rows(-normal, Poly(), inc)
+    out = [Poly(), Poly()]
+    for j in range(ORDER+1):
+        right = rows(normal, phase, out)
+        for i, denom in enumerate((F(1), normal)):
+            error = (left[i]+right[i]).at_order(j)
+            out[i] -= t**j*(1/denom)*error.substitute(v, w)
+    right = rows(normal, phase, out)
+    check(not (left[0]+right[0]).c and not (left[1]+right[1]).c, "mixed trace matching")
+    check(not (out[0].at_order(0)+inc[0].at_order(0).substitute(x, -y)).c,
+          "leading Dirichlet polarization")
+    check(not (out[1].at_order(0)-inc[1].at_order(0).substitute(x, -y)).c,
+          "leading Robin polarization")
+    check(bool((factor*(left[2]+right[2])).at_order(2).c), "nonzero Robin correction")
+    print("PASS  cubic matching for rotating Dirichlet and Robin rows")
+
+
+def check_closed_hexagon():
+    """Close the exact degree-four example and test the polygon equations one jet higher."""
+    # In the local coordinates of the next mark, length squared is 3 du^2 + dv^2.
+    # Variables t*x,t*y parameterize an initial point and unnormalized outgoing slope.
+    # The flag 'order=5' is retained in every jet calculation below.
+    q4 = F(513, 1024)
+    one = Poly(1, order=5)
+    def point(u):
+        return u, F(9, 8)*u**2 + q4*u**4
+    def slope(u):
+        return F(9, 4)*u + 4*q4*u**3
+    def rotate(du, dv):
+        return (du+dv)*F(1, 2), (dv-3*du)*F(1, 2)
+    def next_frame(u, v):
+        a, b = rotate(u, v)
+        return a-F(1, 2), b+F(1, 2)
+    def unit(du, dv):
+        r = 3*du**2+dv**2-one
+        check(not r.at_order(0).c, "central unit chord")
+        inv = sum(F((-1)**i*comb(2*i, i), 4**i)*r**i for i in range(6))
+        a, b = du*inv, dv*inv
+        check(not (3*a**2+b**2-one).c, "closed chord unit through degree five")
+        return a, b
+    def partial(u, axis):
+        z = {}
+        for key, c in u.c.items():
+            if key[axis]:
+                k = list(key)
+                k[axis] -= 1
+                k[0] -= 1
+                z[tuple(k)] = c*key[axis]
+        return Poly(z, order=5)
+    pts = [point(one*t*x)]
+    du, dv = one*F(1, 2), one*(F(1, 2)+t*y)
+    for _ in range(5):
+        a, b = next_frame(*pts[-1])
+        du, dv = rotate(du, dv)
+        length = one
+        for j in range(1, 6):
+            # The derivative in length at the central ray is -1/2.
+            u = a+length*du
+            error = b+length*dv-point(u)[1]
+            length += 2*(one*t)**j*error.at_order(j)
+        u = a+length*du
+        check(not (b+length*dv-point(u)[1]).c, "incidence at retained vertex")
+        pts.append(point(u))
+        s = slope(u)
+        corr = 2*(dv-s*du)*(one-F(1, 3)*s**2+F(1, 9)*s**4)
+        du, dv = du+F(1, 3)*s*corr, dv-corr
+    edges = []
+    for i in range(6):
+        a, b = next_frame(*pts[i])
+        c, d = pts[(i+1) % 6]
+        edges.append(unit(c-a, d-b))
+    fails_next = []
+    for i,(u,v) in enumerate(pts):
+        check(bool(u.at_order(1).c), "contact rank")
+        p, r = edges[i-1]
+        a, b = edges[i]
+        # Invert the clockwise 60 degree rotation on the outgoing vector.
+        c, d = F(1, 2)*(a-b), F(1, 2)*(3*a+b)
+        defect = 3*(p-c)+(r-d)*slope(u)
+        check(all(not defect.at_order(j).c for j in range(5)), "normal through degree four")
+        if defect.at_order(5).c:
+            fails_next.append(i)
+    a, b = edges[-1]
+    u, v = pts[0]
+    z = 2*b+one
+    check(not z.at_order(0).c, "incident chart")
+    slope_line = -2*a*sum(z**j for j in range(6))
+    intercept = u-v*slope_line
+    p, r = [partial(slope_line, k).at_order(0) for k in (1,2)]
+    c, d = [partial(intercept, k).at_order(0) for k in (1,2)]
+    check(bool((p*d-r*c).c), "line rank")
+    check(fails_next == [0, 5], "fifth-order normal defects at the two ends of the closing edge")
+    print("PASS  closed hexagon: degree-five direction jets, degree-four normal rows, next defects",fails_next)
+
+
+def check_flat_graphs():
+    # Graph f(t)=(b+t)^k-b^k-k*b^(k-1)*t in tangent and normal coordinates.
+    for k, b, s in product((2, 4, 6, 8, 10), (F(0),F(1, 32),F(-1, 3)), (F(1, 100),F(1, 8),F(1))):
+        f = lambda t: (b+t)**k - b**k - k*b**(k-1)*t
+        H = max(j*(j-1)*comb(k,j)*abs(b)**(k-j)*s**(j-2) for j in range(2, k+1))
+        for sign in (-1,1):
+            height = f(sign*s)
+            end = sign*s*k*((b+sign*s)**(k-1)-b**(k-1))-height
+            check(0 < min(height,end) and max(height,end) < 12*s*s*H,
+                  "flat graph incidence moments")
+            check(k*(k-1)*b**(k-2)*s*s <= 32*height, "directional curvature control")
+    print("PASS  finite-type tangent graphs of degrees 2, 4, 6, 8 and 10")
+
+
+def check_double_diameter():
+    """Use actual flights, independent of the stationary perimeter calculation."""
+    one = Poly(1, order=7)
+    X, Y = one*t*x, one*t*y
+    def dot(a, b):
+        return sum(u*v for u, v in zip(a, b))
+    def graph(a, T):
+        r = dot(a, a)
+        if len(a) == 1:
+            z, = a
+            c = (F(1, 2), T/6, F(1, 8), 13*T/120, T*T/24+F(1, 16))
+            return (sum(w*z**j for j, w in enumerate(c, 2)),
+                    [sum(j*w*z**(j-1) for j, w in enumerate(c, 2))])
+        if len(a) == 2:
+            z, w = a
+            return (r*F(1, 2)+(z**3-3*z*w*w)*F(1, 6)+r*r*F(1, 8),
+                    [z+(z*z-w*w+z*r)*F(1, 2), w-z*w+w*r*F(1, 2)])
+        return r*F(1, 2), a
+    def advance(a, b, T):
+        # The two graphs face each other at distance one.
+        f, _ = graph(a, T)
+        g, n = graph(b, 1/T)
+        v = [y0-x0 for x0, y0 in zip(a, b)]
+        height = one-f-g
+        r = dot(n, n)
+        c = 2*(height+dot(n, v))*sum((-r)**j for j in range(4))
+        v = [w-c*u for w, u in zip(v, n)]
+        height = c-height
+        length = one
+        for j in range(1, 8):
+            marks = [u+length*w for u, w in zip(b, v)]
+            err = one-g-length*height-graph(marks, T)[0]
+            length += (one*t)**j*err.at_order(j)
+        marks = [u+length*w for u, w in zip(b, v)]
+        check(not (one-g-length*height-graph(marks, T)[0]).c, "double diameter incidence")
+        return marks
+    examples = [([X], [Y], T, 7) for T in (F(1), F(-2), F(3, 5))]
+    examples += [([X, 2*X], [3*Y, -Y], F(1), 5), ([X, X, X], [Y, -2*Y, Y], F(1), 3)]
+    for u, v, T, degree in examples:
+        a, b = u, v
+        for _ in range(4):
+            a, b = b, advance(a, b, T)
+            T = 1/T
+        errors = [i-j for i, j in zip(a+b, u+v)]
+        check(min(k[0] for l in errors for k in l.c) == degree, "double diameter order")
+        if degree == 7:
+            check(errors[0].c.get((7, 4, 3, 0)) == F(16, 9), "resonant quartic pair")
+            check(errors[1].c.get((7, 3, 4, 0)) == F(-16, 9), "dual quartic pair")
+    print("PASS  four actual reflections at a repeated two-bounce orbit, orders 7, 5 and 3")
+
+
 if __name__ == "__main__":
     check_packet()
+    check_mixed_trace()
+    check_closed_hexagon()
+    check_flat_graphs()
+    check_double_diameter()
     check_chords()
     check_interpolation()
     check_time_and_rate()

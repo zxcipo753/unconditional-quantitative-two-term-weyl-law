@@ -1,0 +1,25 @@
+TwoTermWeylLawLean 5.1.0 — Direct NDJSON Export Stream Inventory
+================================================================
+Compressed export file: weyl_v51_spotless_export.ndjson.gz (attached to GitHub v3.0.0 release)
+Compressed SHA-256:     3a8e87a3ff377ae19e856b6bd120ff20aeda9519ca8e98b8e13e312829846d06
+Uncompressed SHA-256:   09dc100894d7533bf8d0a6171c8cfa18cdc9152f7e30f6a2f1a975892deac1d4
+Export stderr bytes:    0 (zero panics, zero unresolved names)
+Root declaration list:  21,018 pure non-partial declaration names (clean_safe_consts_spotless.txt)
+Stream decl objects:    110569 (nanoda_bin checked 113,707 declarations including inductive constructors/recursors with 0 errors)
+Axioms in stream:       ['Classical.choice', 'Quot.sound', 'propext']
+
+Verified target membership in the checked NDJSON stream:
+  - Weyl.FullTheoremC [def]
+  - Weyl.FullTheoremD [def]
+  - Weyl.FullTheoremE [def]
+  - Weyl.LocalAndGeometricInterfaces [inductive]
+  - Weyl.NonlocalRobinOperatorC [def]
+  - Weyl.OperatorD [def]
+  - Weyl.ScalarOperatorD [def]
+  - Weyl.TheoremA [def]
+  - Weyl.TheoremB [def]
+  - Weyl.VectorWall.MatrixInputs [def]
+  - Weyl.VectorWall.UniformC [def]
+  - Weyl.v51_full_five_targets [thm]
+  - Weyl.v51_full_five_targets_with_nonlocal_robin [thm]
+  - Weyl.v51_full_five_targets_with_operators [thm]

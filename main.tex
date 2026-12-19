@@ -9,7 +9,7 @@
 \definecolor{ink}{RGB}{22,63,88}
 \usepackage[unicode,bookmarksnumbered,colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
 \usepackage{bookmark}
-\hypersetup{pdftitle={Unconditional Quantitative Two-Term Weyl Laws on Smooth Bounded Euclidean Domains},
+\hypersetup{pdftitle={Quantitative Two-Term Weyl Laws on Smooth Bounded Euclidean Domains},
  pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Spectral theory and Euclidean billiards}}
 \pagestyle{fancy}
 \fancyhf{}
@@ -40,34 +40,44 @@
 \newcommand{\Tobs}{\mathcal T}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\dif}{\mathrm d}
-\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
-\title{\LARGE\bfseries Unconditional Quantitative Two-Term Weyl Laws\\[3pt]
+\title{\LARGE\bfseries Quantitative Two-Term Weyl Laws\\[3pt]
 on Smooth Bounded Euclidean Domains}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 15, 2026}
+\date{December 15, 2026; expanded December 19, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We bound the remainder in the two-term Dirichlet and Neumann Weyl laws
-by a weighted volume of near returns of the billiard flow up to logarithmic
-time. The estimate holds on every smooth bounded Euclidean domain,
-including domains with tangencies of infinite order. We stop reflected
-Schrödinger packets separately on each ray and estimate the unused part
-of the spectral trace by positivity. The finite jet obstruction of Peng
-and Wu then gives a divergent saving computable from bounds on derivatives
-of the signed distance. We construct positively curved tables whose
-$q$-fold return agrees with the identity through degree
-$\lfloor q^{1/(d-1)}\rfloor-2$ for $q\ge 3^{d-1}$.
-For real-analytic convex boundaries a separate argument gives a saving of $(\log\log\log\lambda)^{1/2}$, improved to
-$\log\log\log\lambda$ under positive curvature.
-The regular billiard theorem of Peng and Wu implies that the interior
-data admitting any periodic generalized ray have outer Liouville measure
-zero. A first variation reduces spatial loops to periodic trajectories
-up to a null set. We obtain an almost-everywhere pointwise Weyl law
-with remainder $o(\lambda^{d-1})$ and a weighted two-term law up
-to the wall. Applications include higher orders, Hodge and Maxwell
-spectra, mixed elasticity and Stokes flow with Navier friction.
+We estimate the sharp two-term Weyl remainder on smooth bounded
+Euclidean domains by the volume of near returns of the billiard flow,
+weighted by the reciprocal return time. The estimate permits tangencies
+of infinite order. Each reflected Schrödinger packet has its own
+observation time, and positivity controls the part of the trace left
+over. The bound applies to smooth weighted traces with mixed
+Dirichlet and Robin projections, allows bounded nonlocal Robin
+terms and transfers to Maxwell frequencies,
+mixed elasticity and Stokes flow with Navier friction.
+
+For convex domains with real-analytic boundary we obtain
+$O(\lambda^{d-1}/\log\log\log\lambda)$ in frequency units, including
+at points of zero curvature. For algebraic walls in this class the denominator improves
+to $\log\log\lambda$. Both estimates are independent of a
+nonperiodicity theorem. Using the formal path theorem of Peng and Wu,
+we obtain the latter rate on every smooth boundary contained in a
+proper algebraic hypersurface, without convexity or regularity of
+the defining equation.
+For general smooth domains we use the
+finite jet obstruction of Peng and Wu to compute a divergent saving
+from bounds on signed-distance derivatives. Closing the polygon before
+truncation saves one jet order. We also construct positively curved
+real-analytic tables with prescribed periods and high-order returns.
+Finally, a first variation reduces spatial loops to periodic rays
+up to a null set. With the regular return theorem of Peng and Wu
+this gives a pointwise remainder $o(\lambda^{d-1})$ at almost every
+interior point. For algebraic boundaries we obtain the double logarithmic
+saving at almost every interior point, with a locally square-integrable
+majorant uniform in frequency.
 \end{abstract}
 
 \begingroup\small
@@ -78,24 +88,41 @@ reflection jets, Tauberian estimates.
 \endgroup
 
 \section{Introduction}\label{sec:intro}
-In the two-term Weyl law the volume of the domain determines the leading
-term and the area of its boundary determines the next. To resolve the
-boundary term in the sharp count, one must control rays that come back
-to their initial position and direction. A ray that returns after many almost tangent reflections
-illustrates two difficulties. Even a short orbit can have many impacts.
-Moreover, a small perturbation of a line passing just above an obstacle
-can insert an extra impact. An estimate based only on the angles at the
-observed impacts misses this second instability.
+The second term in the sharp Weyl law is a boundary term. Its size
+is also the error one incurs by smoothing the counting function over
+a fixed interval in frequency. To see the boundary term one has to
+resolve shorter intervals, hence follow the dynamics for longer
+times. A nearly tangent ray can have many reflections even in a
+short time. In a nonconvex domain there is a second difficulty.
+A line passing just above an obstacle can acquire an extra reflection
+under a small perturbation. Its observed angles of incidence give no
+warning of this event.
 
-Ivrii's theorem \cite{I80} gives the boundary term for the unsmoothed
-count when the periodic billiards form a null set. Melrose
+Ivrii \cite{I80} obtained the two-term law for the scalar Laplacian
+under a measure-zero hypothesis on periodic billiards. Melrose
 \cite{Mel} treated concave boundary. The scalar theory of Safarov and
-Vassiliev \cite{SV} also covers higher orders and describes the boundary
-coefficient by a one-dimensional scattering problem. The regular
-billiard theorem of Peng and Wu \cite{PW} supplies the dynamical
-hypothesis for smooth Euclidean domains. To obtain a rate one must
-also control returns that are close to the diagonal as the number of
-reflections grows and the angles of incidence approach grazing.
+Vassiliev \cite{SV} also covers higher orders and expresses the
+boundary coefficient by a one-dimensional scattering problem.
+The regular return theorem of Peng and Wu \cite{PW} supplies the
+measure-zero hypothesis for smooth Euclidean tables. Even knowing
+that every fixed iterate has a null fixed set gives no rate as the
+iterate grows.
+
+Our main estimate, Theorem~\ref{thm:C}, separates the spectral problem
+from this last question. We stop each packet when it has used up a
+bound on the distortion of its profile or when the ray is about to
+return. The mean reciprocal time lost to reflection is small. A
+positive resolution of the identity lets us use the remaining times
+without differentiating the stopping rule. We then estimate the
+volume of near returns by three methods. The analytic argument uses the
+length of the next chord to measure transverse displacements.
+For algebraic walls, counting complex solutions on a line improves
+the propagation of small values. The
+smooth argument uses the finite jet theorem of \cite{PW}.
+For nonconvex algebraic walls we bound the volume of a projection
+that includes all transverse choices of hits. Even if the wall has
+arbitrary real coefficients, a ball contained in this projection
+can be tested by an integer polynomial system.
 
 \subsection{Conventions and the two billiard inputs}
 Let $\Omega\subset\R^d$ be bounded with $C^\infty$ boundary $Y$, $d\ge2$.
@@ -119,8 +146,8 @@ estimates. A regular orbit consists of straight flights between successive
 transverse first contacts, with specular reflection and no intervening
 touch. The collision map $B$ takes one outgoing state to the next.
 
-We use two statements of the companion preprint \cite{PW} as external
-theorems. Their roles differ.
+We use two consequences of the formal path theorem in the
+companion preprint \cite{PW}. Their roles differ.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \emph{Regular return theorem} \cite[Theorem A]{PW}.
 For each $q\ge1$ and every regular fixed point of $B^q$, some
@@ -129,16 +156,19 @@ For the qualitative conclusions it suffices that the regular periodic
 section points have zero flux measure.
 \item \emph{Finite jet obstruction} \cite[Appendix A]{PW}.
 For fixed $d,q$, the polynomial tests $T_j(d,q)$ of
-Section~\ref{sec:test} have a first infeasible index $n_q=N(d,q)$.
+Section~\ref{sec:test} have a first infeasible index $N(d,q)$.
 Real quantifier elimination finds it by testing successive orders.
 In particular the assertion concerns jets with independent contact
 germs and includes rank and positivity conditions. It supplies no
 growth bound as $q$ increases.
 \end{enumerate}
-We give the full reduction to these statements. The formal reflection theorem underlying both inputs is proved
-in \cite{PW}. Unconditional here
-means that the domain is subject to no further dynamical or geometric
-hypothesis.
+Section~\ref{sec:nonconvex} also invokes the underlying formal path
+theorem \cite[Theorem B]{PW} directly for algebraic mirrors.
+We use these results as stated. The dynamical estimate and the
+analytic convex case below are independent of that theorem.
+The general smooth-domain conclusions require no extra hypothesis
+on the domain, but their dependence on \cite{PW} is essential to
+the proofs given here.
 
 \subsection{Generalized rays and the sharp counting laws}
 We use physical time on the unit shell. At an interior return the
@@ -203,7 +233,8 @@ they are those of \eqref{eq:stokes}.
 \end{enumerate}
 \end{mainthm}
 
-Theorem~\ref{thm:B} uses Theorem~\ref{thm:A} through the regular flow.
+The proof of Theorem~\ref{thm:B} in Part~\ref{part:one} uses
+Theorem~\ref{thm:A} through the regular flow.
 For systems we use a single metric on transverse forms, followed by
 a comparison of quadratic forms on spectral subspaces. Pure displacement
 or pure traction with mode conversion, no-slip Stokes flow and general
@@ -228,15 +259,52 @@ endpoints with the outgoing convention. Its left endpoint, when the
 intersection is nonempty, is measurable in $z$. Taking the first such
 time as an infimum gives \eqref{eq:W}. All logarithms are natural.
 
-\begin{mainthm}[Dynamical remainder estimate]\label{thm:C}
-For $b\in\{D,N\}$ and $0<\beta<1/2$, as $\lambda\to\infty$,
-\begin{equation}\label{eq:dynamic}
- \lambda^{1-d}|R_b(\lambda)|\le C_{\Omega,\beta}
+Write
+\[
+ \mathcal E_\beta(\lambda)=
  \inf_{\substack{2\le L\le\log\lambda\\L\in\N}}
  \left(\frac1L+\int_X W_{L,\lambda^{-\beta}}\,dL\right).
+\]
+We formulate the estimate also for the componentwise Laplacian on
+$\mathbb C^{r_0}$ in a fixed Cartesian frame. Here $r_0$ is
+the rank. Let $P(y)$ be a smooth orthogonal projection on the wall,
+$Q=I-P$, and let $\Sigma=Q\Sigma Q$ be a smooth Hermitian endomorphism.
+Use the realization $A$ given by
+\[
+ Pu=0,\qquad Q\partial_\nu u+\Sigma u=0 .
+\]
+Its form is $\|\nabla u\|^2+\int_Y\langle\Sigma u,u\rangle\,dS$ on
+$H^1$ with $Pu|_Y=0$. The trace inequality and compact embedding give
+a semibounded self-adjoint problem with compact resolvent. The
+complementary principal rows are Dirichlet and Neumann, so elliptic
+regularity gives smooth eigenfunctions. For an orthonormal eigenbasis
+$A\phi_j=\mu_j\phi_j$ and $\psi\in C^\infty(\overline\Omega;\mathbb C)$ put
+\[
+\begin{split}
+ R_A^\psi(\lambda)={}&
+ \sum_{\mu_j\le\lambda^2}\int_\Omega\psi|\phi_j|^2\,dx
+ -r_0 a_d\lambda^d\int_\Omega\psi\,dx\\
+ &-b_d\lambda^{d-1}\int_Y\psi\,\operatorname{tr}(Q-P)\,dS .
+\end{split}
+\]
+In rank one the boundary conditions may vary between components of
+$Y$. There is no interface within a component.
+
+\begin{mainthm}[Dynamical remainder estimate]\label{thm:C}
+For $0<\beta<1/2$ and either cutoff convention, as $\lambda\to\infty$,
+\begin{equation}\label{eq:dynamic}
+ \lambda^{1-d}|R_A^\psi(\lambda)|\le C_{A,\psi,\Omega,\beta}
+ \mathcal E_\beta(\lambda).
 \end{equation}
-The estimate also holds for strict counting. It requires no
-nonperiodicity theorem.
+For every such $\psi$ the bound holds also with $\Sigma$ replaced
+by any bounded self-adjoint operator on $Q L^2(Y;\mathbb C^{r_0})$,
+interpreted through the form, with $P$ smooth. In fact changing
+this term from zero changes the sharp spectral projector in trace
+norm by $O(\lambda^{d-1}\mathcal E_\beta(\lambda))$. It applies in particular to
+$R_b$ in \eqref{eq:scalar}. The remainders in \eqref{eq:hodge},
+\eqref{eq:maxwell}, \eqref{eq:lame} and \eqref{eq:stokes} satisfy
+the same bound after multiplication by $\lambda^{1-d}$, with constants
+depending on the fixed problem. No nonperiodicity theorem is used.
 \end{mainthm}
 
 The integral is at most the volume of the union of the near returns.
@@ -255,12 +323,19 @@ their stopping times need only be measurable. We charge the cost of
 near tangencies, including near misses, to an integrated $O(L^{-1})$
 term. The remaining integral uses the actual return distances and
 times, with no derivative bounds to verify on a prescribed partition.
+The system assertions use the single-speed Hodge problem. We pass to
+the two speeds of mixed elasticity only after taking the count.
 
 \subsection{Rates from boundary data}
 Let $M_k\ge2$ be nondecreasing integers bounding all absolute coordinate
-derivatives of $r$ through order $k$ on the fixed closed tube. With
-$n_q$ as above and the positive integers $p(d,q)$ specified by
-\eqref{eq:exponents}, define
+derivatives of $r$ through order $k$ on the fixed closed tube. Set
+\[
+ n_q=\max\{1,N(d,q)-1\}.
+\]
+The loss of one degree in the normal equations of the polynomial
+test allows this improvement over using $N(d,q)$ itself.
+With the positive integers $p(d,q)$ specified by \eqref{eq:exponents},
+define
 \begin{equation}
  B_q(L)=L^4 M_{n_q+2},\qquad
  D_\Omega(L)=\max_{1\le q\le L}n_q\bigl(p(d,q)+3\bigr)\log B_q(L).
@@ -274,14 +349,15 @@ For fixed $\beta$ as in Theorem~\ref{thm:C} put
 \end{equation}
 
 \begin{mainthm}[Quantitative rates]\label{thm:D}
-For $b=D,N$ and every smooth bounded domain as above,
+Let $R$ be any of the remainders in Theorem~\ref{thm:C}.
+On every smooth bounded domain as above,
 $\Psi_\Omega(\lambda)\to\infty$ and
 \begin{equation}\label{eq:quant}
- |R_b(\lambda)|\le C_{\Omega,\beta}\lambda^{d-1}/\Psi_\Omega(\lambda).
+ |R(\lambda)|\le C\lambda^{d-1}/\Psi_\Omega(\lambda).
 \end{equation}
 More precisely,
 \begin{equation}\label{eq:sum}
- \lambda^{1-d}|R_b(\lambda)|\le C_{\Omega,\beta}
+ \lambda^{1-d}|R(\lambda)|\le C
  \inf_{\substack{2\le L\le\log\lambda\\ L\in\N}}
  \left(\frac1L+\sum_{q=1}^L B_q(L)^{p(d,q)}\lambda^{-\beta/n_q}\right).
 \end{equation}
@@ -290,11 +366,21 @@ domains with glancing contact of infinite order.
 Independently of both inputs from \cite{PW}, if $\Omega$ is convex
 with real-analytic boundary, then
 \begin{equation}\label{eq:analytic}
- |R_b(\lambda)|\le C_\Omega\lambda^{d-1}(\log\log\log\lambda)^{-1/\kappa}.
+ |R(\lambda)|\le C\lambda^{d-1}(\log\log\log\lambda)^{-1}.
 \end{equation}
-Here $\kappa=1$ when the second fundamental form with respect to the
-outward normal is positive definite, and $\kappa=2$ in general.
-All bounds hold for either counting convention at sufficiently large frequency.
+This includes zero curvature. If moreover $Y$ lies in the zero set
+of a nonzero real polynomial, then
+\begin{equation}\label{eq:algebraic}
+ |R(\lambda)|\le C\lambda^{d-1}(\log\log\lambda)^{-1}.
+\end{equation}
+With \cite[Theorem B]{PW}, \eqref{eq:algebraic} holds more generally
+whenever a nonzero real polynomial vanishes on $Y$. Neither convexity
+nor a nonvanishing gradient is needed in this last assertion.
+No arithmetic condition on the coefficients is imposed.
+Constants may depend on the fixed
+problem, weight, domain and $\beta$. All bounds hold with either
+cutoff convention. In the smooth estimates one may alternatively use
+$n_q=N(d,q)$ throughout, recomputing $p(d,q)$ with that choice.
 \end{mainthm}
 
 For an effective choice take $\beta=1/4$. Given the integer derivative
@@ -318,10 +404,12 @@ $L=\lfloor c(\log\lambda)^{1/A}\rfloor$ with $c$ small gives the log
 power $1/A$. Smoothness, even supplemented by strict convexity or
 finite contact, supplies neither the majorants algorithmically nor a
 useful upper growth estimate on $n_q$. In the other direction,
-Theorem~\ref{thm:orders} constructs positively curved tables with a
+Theorem~\ref{thm:orders} constructs positively curved real-analytic tables with a
 regular $q$-gon whose return agrees with the identity through degree
-$\lfloor q^{1/(d-1)}\rfloor-2$ when $q\ge3^{d-1}$. We claim no universal positive log power
-or optimality of the rates.
+$\lfloor q^{1/(d-1)}\rfloor-2$ when $q\ge3^{d-1}$. Proposition~\ref{thm:closing} also gives a finite test for the largest
+order realizable on a single smooth table. For periods two and three
+the maxima are one and two in every dimension, respectively. We claim no universal
+positive log power or optimality of the rates.
 
 \subsection{Loops and local spectral asymptotics}
 
@@ -357,12 +445,32 @@ For every $\psi\in C^\infty(\overline\Omega;\mathbb C)$,
  +o(\lambda^{d-1}).
 \end{split}
 \end{equation}
-Both conclusions hold also for the open cutoff. In the Dirichlet
-unit three-ball \eqref{eq:local} fails at its center.
+More precisely, at every $x$ where almost all directions have
+regular complete trajectories without spatial returns,
+\[
+ \lim_{\substack{\lambda\to\infty\\y\to x}}
+ \lambda^{1-d}|e_A(\lambda;y,y)-a_d\lambda^d|=0 .
+\]
+The error in \eqref{eq:weighted} is bounded quantitatively as in
+Theorems~\ref{thm:C} and~\ref{thm:D}. All conclusions hold also for
+the open cutoff. If a nonzero real polynomial vanishes on $Y$, then
+for every compact $K\Subset\Omega$,
+\begin{equation}\label{eq:rms}
+ \left\|\sup_{\lambda\ge e^e}
+  \frac{\log\log\lambda}{\lambda^{d-1}}
+  |e_A(\lambda;x,x)-a_d\lambda^d|\right\|_{L^2(K,dx)}<\infty .
+\end{equation}
+In particular the double logarithmic saving holds for almost
+every $x$, with a constant depending on $x$. The supremum can be
+taken over rational frequencies by one-sided continuity, including
+the lower endpoint separately. This last estimate uses \cite[Theorem B]{PW} even for convex tables.
+In the Dirichlet unit three-ball \eqref{eq:local}
+fails at its center.
 \end{mainthm}
 
 For the local spectral function on a closed manifold the loop
-criterion is classical. See Sogge and Zelditch
+criterion is classical. For quantitative estimates under a
+non-looping hypothesis see \cite[Theorem~3]{CG}. See Sogge and Zelditch
 \cite[Theorem~1.2]{SZ} for the Laplacian and Ivrii
 \cite[Theorem~2.14(i), p.~394]{I16} in the interior setting of
 his Theorem~2.6(ii). For reflected rays we give the
@@ -370,8 +478,8 @@ passage to the sharp local cutoff directly. A symplectic identity
 reduces loops, up to a null set, to the periodic returns of
 Theorem~\ref{thm:A}. The local estimate then uses propagation only
 on compact families of transverse rays. Short reflected loops can
-shrink to zero length at the wall, so \eqref{eq:weighted} requires
-a separate boundary estimate.
+shrink to zero length at the wall. For \eqref{eq:weighted} we instead
+insert the weight in the positive packet decomposition from the start.
 
 \subsection{Plan of the proof}
 Part I first counts impacts with their times. This excludes finite-time
@@ -391,12 +499,14 @@ Reflection introduces singularities of the return map. Ivrii
 and derivative hypotheses. Here a collar controls even near misses.
 The stopping rule bounds the accumulated losses in the packet
 profiles. Positivity then allows the use of a different time interval
-for each ray. We give two independent estimates of the same
-near-return volume, one by polynomial tests on jets and the other by
+for each ray. We estimate the near-return volume first by polynomial tests on
+jets and then by
 analytic continuation on a connected part of the collision space.
+Section~\ref{sec:nonconvex} then treats algebraic walls with
+multiple branches.
 Finally Section~\ref{sec:pointwise} combines the loop argument of
-Section~\ref{sec:loops} with fixed-time packet propagation and the
-weighted short-time trace.
+Section~\ref{sec:loops} with packet propagation. A moment bound for impact counts allows
+a single local majorant to work for all large frequencies.
 
 \part{Periodic rays and spectral coefficients}\label{part:one}
 
@@ -589,7 +699,7 @@ this state. In particular
 The image on the right is null by \eqref{eq:suspension} and \eqref{eq:pm}. This proves
 Theorem~\ref{thm:A}, including the existential quantifier over branches and over all
 real periods. There is no uncountable union of fixed-time null sets. The hypersurface
-argument bounds the dimension of the \emph{regular} flow returns by $2d-2$ and gives no
+argument of \cite[Theorem A]{PW} bounds the dimension of the \emph{regular} flow returns by $2d-2$ and gives no
 such bound for $E$.
 
 The same conclusions about nullity hold on $S^*\overline{\Omega}$ with interior
@@ -621,7 +731,8 @@ the first variation telescopes to
  \dif L_q=-v\cdot\dif x+u_q\cdot\dif P_q+\dif s
          =(u_q-v)\cdot\dif x-F_q\cdot\dif u_q .
 \]
-The last equality uses $|u_q|=1$ and $u_q\cdot F_q=0$.
+Here $\dif s=u_q\cdot(\dif x-\dif P_q)+(x-P_q)\cdot\dif u_q$
+and $u_q\cdot\dif u_q=0$.
 Taking the exterior derivative gives
 \begin{equation}\label{eq:loopform}
  \sum_j \dif(u_q-v)_j\wedge \dif x_j
@@ -833,15 +944,14 @@ $\tfrac12\arccos(\varrho^2)$. Radial integration by parts gives
 B_{2,d}=-b_d\left(1+\frac{\Gamma((d+1)/4)}
                                   {\sqrt\pi\,\Gamma((d+3)/4)}\right).
 \]
-Indeed the correction relative to $b_d$ in magnitude is
-$\frac{2}{\pi}\int_0^{\pi/2}(\cos t)^{(d-1)/2}\,dt$. This agrees with Buoso, Provenzano
-and Stubbe \cite[(3.14)]{BPS}. Indeed, with $t=\arccos(\varrho^2)$, the identity
+This agrees with Buoso, Provenzano and Stubbe \cite[(3.14)]{BPS}.
+The correction in units of $-b_d$ is $2/\pi$ times either side of
 \[
  (d-1)\int_0^1\varrho^{d-2}\arccos(\varrho^2)\,d\varrho
    =\int_0^{\pi/2}(\cos t)^{(d-1)/2}\,dt
 \]
-follows by moving the derivative off $\varrho^{d-1}$. The beta integral
-gives the stated gamma quotient.
+as is seen by integrating $\dif(\varrho^{d-1})$ by parts and taking
+$t=\arccos(\varrho^2)$. The beta integral gives the stated gamma quotient.
 
 \subsection{Other plate conditions}\label{sec:plates}
 
@@ -943,7 +1053,7 @@ asserted for $H_p^-$, after removal of a finite kernel and the
 cutoff comparison of Section~\ref{sec:constants}. A fixed shift has
 no effect on these terms. The Hodge star gives existence for $H_p^+$.
 
-Here is the multiplicity argument relating these counts to full Hodge counts. For an
+We next split each positive eigenspace into exact and co-closed parts. For an
 eigenform $u$ at $s>0$ with relative conditions,
 \[
 u=s^{-1}\mathrm d\delta u+s^{-1}\delta\mathrm du.
@@ -1061,6 +1171,18 @@ Put $w_j=\|\Gamma e_j\|^2$. Assume
 \end{equation}
 Then every Hermitian form $b$ on the same domain satisfying $|b[u]|\le C\|\Gamma u\|^2$
 leaves both counting coefficients unchanged for $q+b$.
+
+There is also a quantitative comparison, independent of the assumed
+two-term expansion. If
+\begin{equation}\label{eq:bandmass}
+ \sum_{|s_j-u|\le1} w_j\le C(1+u)^{d-1}\qquad(u\ge0),
+\end{equation}
+then for $R$ large and $0<h\le1$,
+\begin{equation}\label{eq:bracket}
+ N_A(R-h)-D(R,h)\le N_{q+b}(R)\le N_A(R+h)+D(R,h),
+ \qquad D(R,h)=C'R^{d-2}(h^{-1}+\log R).
+\end{equation}
+The same bounds hold with strict cutoffs.
 \end{lemma}
 \begin{proof}
 Infinitesimal form boundedness gives closedness, semiboundedness and compact form
@@ -1098,6 +1220,15 @@ N_A(R-h)-o_h(R^{d-1})\le N_{q+b}(R)
 where the subscript on the error means that $h$ is fixed. After subtracting the proposed
 two terms and dividing by $R^{d-1}$ the limiting uncertainty is at most $dA_0h$. Send
 $h\downarrow0$.
+
+For \eqref{eq:bracket} retain the two trace sums in this proof.
+For $h\le|s_j-R|\le1$ the denominator is at least $Rh$.
+On $k<|s_j-R|\le k+1$, $1\le k\le R$, it is at least $Rk$.
+Up to $2R$ each pair of unit bands has mass $O(R^{d-1})$ by
+\eqref{eq:bandmass}. Summing the reciprocals proves the stated
+error, including the fixed factors used in the dimension bounds.
+The estimate on $w$ is uniform in $h$. The strict inequalities on
+the retained subspaces give both counting conventions.
 \end{proof}
 
 \begin{lemma}[Traces on Hodge spectral subspaces]\label{thm:weights}
@@ -1146,6 +1277,9 @@ The limiting mass on $[(1-\delta)^2,(1+\delta)^2]$ tends to zero as
 $\delta\downarrow0$. This proves \eqref{eq:trace}. If $r_R=0$ the traces vanish
 identically. Nonnegativity gives the assertion for subcollections by domination.
 Replacing $R$ by $R/c$ in each part proves the assertion for fixed speeds $c>0$.
+We will prove the stronger local estimate \eqref{eq:bandmass} for
+these traces in Section~\ref{sec:short}, independently of the
+two-term law.
 \end{proof}
 
 For scalars the comparison in Section~\ref{sec:constants} suffices.
@@ -1300,9 +1434,15 @@ branching relation. See Capoferri, Friedlander, Levitin and Vassiliev
 \cite[Fact~1.5]{CFLV}. The proof of \eqref{eq:lame} avoids that hypothesis specifically
 by \eqref{eq:curvature} on the two indicated domains.
 
+Separate results for pure displacement and traction on balls,
+concentric spherical shells and noncircular algebraic domains appear
+in \cite[Theorem A]{Elastic}. They concern different boundary
+conditions and use the branching dynamics.
+
 No-slip Stokes imposes the additional essential constraint $u_T=0$, changing the form
 domain. Lemma~\ref{thm:perturb} does not apply, and sending a fixed friction to infinity
-in \eqref{eq:stokes} is unjustified. Likewise \eqref{eq:maxwell} concerns the single
+in \eqref{eq:stokes} is unjustified. For a separate two-term law under the scalar
+nonperiodicity hypothesis see \cite[Theorem 1.1]{Stokes}. Likewise \eqref{eq:maxwell} concerns the single
 Euclidean speed of a homogeneous isotropic cavity. No two-term assertion for the general
 branching, no-slip or anisotropic problems follows here.
 
@@ -1433,13 +1573,18 @@ individual rays while keeping the mean cost $O(1/L)$.
 
 \subsection{The protected part of an orbit}\label{sec:protected}
 
-Put $h=\lambda^{-1}$, $\delta=\sqrt h$, $\varepsilon=h^\beta$, $P_h=-h^2\Delta_b$,
+Put $h=\lambda^{-1}$, $\delta=\sqrt h$, $\varepsilon=h^\beta$, $P_h=h^2 A$ for the smooth problem of Theorem~\ref{thm:C},
 $U(t)=\exp(-itP_h/h)$, and let $U_0$ be its whole-space counterpart. With a fixed real
 $L^2$-normalized Gaussian $g$, use
 \[
 g_{x,p}({\mathsf x})=\delta^{-d/2}e^{ip\cdot({\mathsf x}-x)/h}g(({\mathsf x}-x)/\delta).
 \]
-Restriction to $\Omega$ is denoted by a superscript $\Omega$. Take $p=\rho v$,
+Restriction to $\Omega$ is denoted by a superscript $\Omega$.
+For a smooth scalar amplitude $\varphi$ with bounded derivatives on
+$\R^d$ and a constant unit vector $e\in\mathbb C^{r_0}$ write
+$g^{\varphi}_{x,p}=\varphi g_{x,p}e$. We take $\varphi$ to be a smooth extension
+of a fixed amplitude on the closure. The initial profile
+$\varphi(x+\delta Z)g(Z)e$ is uniformly Schwartz. Take $p=\rho v$,
 $1/2\le\rho\le2$, so arclength is $2\rho t$ for $t\ge0$.
 
 For a ray retained in Section~\ref{sec:collar} put $s_R$ equal to the infimum of the
@@ -1477,10 +1622,10 @@ seminorm. Terms that lose derivatives also increase the expansion order.
 For $L$ sufficiently large and $L\le c_{\Omega,\beta}\log(1/h)$, uniformly for $z\in G$,
 the above $\rho$, and $|t|\le \Tobs(z)$,
 \begin{equation}\label{eq:corr}
-\left|\langle U(t)g_{x,p}^\Omega,g_{x,p}^\Omega\rangle
-             -\langle U_0(t)g_{x,p},g_{x,p}\rangle\right|\le C h^4.
+\left|\langle U(t)(g^{\varphi}_{x,p})^\Omega,(g^{\varphi}_{x,p})^\Omega\rangle
+             -\langle U_0(t)g^{\varphi}_{x,p},g^{\varphi}_{x,p}\rangle\right|\le C h^4.
 \end{equation}
-The constants may depend on $s_0$.
+The constants may depend on $s_0$, the boundary data and the amplitude.
 \end{lemma}
 
 The following three steps prove Lemma~\ref{thm:packet}. Throughout
@@ -1514,17 +1659,24 @@ phase and the normalization, the boundary value for either $p=p^\pm$ is
        (\mathcal U(\delta w)F)(Z_{p,\delta}),\quad
  Z_{p,\delta}=(v,\delta \phi_\delta(v))-2p w,
 \end{equation}
-where $p_d^{\rm cur}$ denotes the last component of the current momentum. For Neumann
-use the unnormalized operator
-$(-\dif\phi({\mathsf x}'),1)\cdot hD_{\mathsf x}$, $D=-i\partial$. In \eqref{eq:scaled} insert
-$(-\dif\phi(\delta v),1)\cdot(p+\delta D_Z)$ on the evolved profile. The omitted
-normalizing factor is smooth and nonzero. Denote the Taylor coefficients at zero in
-$\delta$ for the chosen boundary condition by $B_{p,k}$.
+where $p_d^{\rm cur}$ is the last component of the current momentum.
+For a vector profile, combine the two orthogonal boundary rows into
+a single vector. In \eqref{eq:scaled} apply
+\[
+ P+Q(-\dif\phi(\delta v),1)\cdot(p+\delta D_Z)
+                +i\delta^2\sqrt{1+|\dif\phi(\delta v)|^2}\,\Sigma
+\]
+to the evolved profile before evaluation, with $D=-i\partial$.
+The coefficients $P,Q,\Sigma$ are evaluated at the graph point.
+The derivative row is the outward Robin condition multiplied by
+$i h\sqrt{1+|\dif\phi|^2}$. In particular the Robin term starts
+at order two. Use $B_{p,k}$ for the Taylor coefficients of this
+boundary operator, including the phase in \eqref{eq:scaled}.
 
 At order zero the operator is
 \[
-B_{p,0}F=\chi_p e^{ip_d^{\rm cur} \phi_0(v)}F((v,0)-2p w),
- \qquad \chi_p=1\ (D),\quad \chi_p=p_d^{\rm cur}\ (N).
+ B_{p,0}F=\chi_p e^{ip_d^{\rm cur} \phi_0(v)}F((v,0)-2p w),
+ \qquad \chi_p=P(0)+p_d^{\rm cur} Q(0).
 \]
 The linear substitution is invertible, with inverse norm $O(1/\alpha)$. In fact, if the output
 of the substitution is $Z$, then $w=-Z_d/(2p_d^{\rm cur})$ and
@@ -1535,15 +1687,17 @@ F^+_j= - B_{p^+,0}^{-1}
  \left(B_{p^-,0}F^-_j+
        \sum_{k=1}^j(B_{p^-,k}F^-_{j-k}+B_{p^+,k}F^+_{j-k})\right).
 \end{equation}
-Start with $F_0=g,\ F_j=0$ for $j>0$. The order-preserving part of \eqref{eq:recursive},
+Start with $F_0(Z)=\varphi(x+\delta Z)g(Z)e$ and $F_j=0$ for $j>0$.
+All operator Taylor expansions act on the supplied profiles with
+the profiles held fixed, even when those profiles depend on $h$. The order-preserving part of \eqref{eq:recursive},
 in the outgoing variable $Z=(v,0)-2p^+w$, is
 \[
-F(Z)\longmapsto \epsilon_b e^{2ip_d \phi_0(v(Z))}F(JZ).
+F(Z)\longmapsto e^{2ip_d \phi_0(v(Z))}\big(Q(0)-P(0)\big)F(JZ).
 \]
-In particular its modulus factor is one for both conditions, and only a quadratic phase
-is introduced. The variables for the two substitutions at the same $(v,w)$
+The matrix is unitary, and only a quadratic phase is introduced. The variables for the two substitutions at the same $(v,w)$
 differ by $J$. Dividing by the outgoing phase gives the displayed phase
-difference, and $-\chi_{p^-}/\chi_{p^+}$ is precisely the boundary sign.
+difference, and $-\chi_{p^+}^{-1}\chi_{p^-}=Q(0)-P(0)$. This gives the two
+scalar signs on the respective subspaces.
 
 \subsection{Bounds under repeated reflection}\label{sec:seminorms}
 
@@ -1562,7 +1716,9 @@ per derivative.
 Each higher Taylor coefficient in \eqref{eq:recursive} uses finitely many derivatives
 and polynomial multipliers. This follows by differentiating \eqref{eq:scaled}, using
 $\partial_t \mathcal U=i\Delta \mathcal U$ and the Taylor coefficients of $\phi_\delta$.
-The inverse linear substitution and $1/\chi_{p^+}$ cost only powers of $\alpha^{-1}$.
+The inverse linear substitution and $\chi_{p^+}^{-1}$ cost only powers of $\alpha^{-1}$.
+The jets of the varying projections are bounded in the fixed
+Cartesian frame and enter only at positive Taylor orders.
 Thus for fixed $K$ each term from a lower index costs at most a fixed extra number of
 seminorm orders and a factor $C_k\alpha^{-C_k}$. One may first substitute for the lower
 outgoing indices at the same hit. Along any term of the resulting triangular product the
@@ -1576,7 +1732,7 @@ for all needed seminorms at every flight. The product is bounded by $\prod_i
 C\alpha_i^{-C}$ since the total charge is at most $L$. Weighted supremum estimates
 follow from Sobolev embedding at higher fixed order. The flight intervals in this iteration are bounded in terms of
 the diameter and speed range. The separate comparison wave
-$U_0(t)g_{x,p}$ can evolve for $O(L)$ time after the first reflection.
+$U_0(t)g^{\varphi}_{x,p}$ can evolve for $O(L)$ time after the first reflection.
 The same commutation of $Z$ through $\mathcal U(t)$ then costs at most
 $C_k(1+L)^k$, absorbed in $C_k e^{C_kL}$. More explicitly, if
 $\mathcal N_i$ denotes the sum of the indicated seminorms after $i$
@@ -1636,14 +1792,17 @@ C_K e^{C_K L} h^{(K+1)/2-d/4-5}
        + C_M e^{C_M L}h^M .
 \]
 The factor $h^{-d/4}$ comes from the packet normalization.
-The fixed loss includes division by $h$ for the ordinary Neumann derivative and three
+The fixed loss includes division by $h$ for the physical Robin row and three
 physical derivatives. Local graph bounds are uniform by compactness.
 
-Subtract a lift of the mismatch, using in inward normal coordinates a fixed normal
-cutoff equal to one near zero times the boundary data, or times the normal coordinate
-times the data for the inward Neumann derivative. For example the latter lift is
-$r\chi(r)g_N(y,t)$
-for mismatch $g_N$ in the inward derivative, with $\chi=1$ near zero.
+Let $g_D=P u$ and $g_R=Q\partial_\nu u+\Sigma u$ be the two
+physical mismatches of the trial sum $u$. In inward normal coordinates
+subtract
+\[
+ \chi(r)(g_D(y,t)-r g_R(y,t))
+\]
+with a fixed collar cutoff equal to one near zero. Its value is
+$g_D$, its outward derivative is $g_R$ and $\Sigma g_D=0$.
 This gives an exact homogeneous boundary condition with the same order of error in
 $C^1_t L^2(\Omega)$ and $C^0_t H^2(\Omega)$. At time zero the original wave is exactly
 the restriction of the incident packet before this small correction. Unitarity and
@@ -1652,8 +1811,8 @@ supremum of the residual norm for $ih\partial_t-P_h$. Indeed for the boundary-co
 sum $u_{\rm app}$ the estimate is
 \[
 \begin{aligned}
- &\sup_{0\le t\le \Tobs}\|U(t)g_{x,p}^{\Omega}-u_{\rm app}(t)\|_2\\
- &\qquad\le \|g_{x,p}^{\Omega}-u_{\rm app}(0)\|_2+
+ &\sup_{0\le t\le \Tobs}\|U(t)(g^{\varphi}_{x,p})^{\Omega}-u_{\rm app}(t)\|_2\\
+ &\qquad\le \|(g^{\varphi}_{x,p})^{\Omega}-u_{\rm app}(0)\|_2+
  \frac{\Tobs}{h}\sup_{0\le t\le \Tobs}
         \|(ih\partial_t-P_h)u_{\rm app}(t)\|_2 .
 \end{aligned}
@@ -1686,8 +1845,8 @@ This proves \eqref{eq:corr} and Lemma~\ref{thm:packet}.
 Choose a nonnegative, even Schwartz function $k$ of mass one with $\widehat k\in
 C_c^\infty((-1,1))$, bounded below by a positive constant near zero in the original
 variable. One can square a real band-limited Schwartz function nonzero at zero and
-normalize. We allow the componentwise conditions of
-Theorem~\ref{thm:E} and a fixed smooth weight $\psi$ here. Write
+normalize. We use the smooth mixed problem of Theorem~\ref{thm:C}
+with a fixed smooth scalar weight $\psi$. Write
 $A\phi_j=\mu_j\phi_j$ in an orthonormal basis, $P_h=h^2 A$ and
 $U(t)=\exp(-itP_h/h)$. Put
 \[
@@ -1699,12 +1858,12 @@ The measure is in units of $P_h/h$, so the argument of a smoothed
 count is $E/h$. Within this section suppress the superscript $\psi$
 and put, for $E>0$,
 \[
- \mathcal A(E)=a_d E^{d/2}\int_\Omega\psi\,dx,\qquad
- \mathcal B(E)=b_d E^{(d-1)/2}
-       \left(\int_{\Gamma_R}\psi\,dS-\int_{\Gamma_D}\psi\,dS\right).
+ \mathcal A(E)=r_0 a_d E^{d/2}\int_\Omega\psi\,dx,\qquad
+ \mathcal B(E)=b_d E^{(d-1)/2}\int_Y\psi\,\operatorname{tr}(Q-P)\,dS.
 \]
-Section~\ref{sec:tauber} uses only $\psi=1$ and pure Dirichlet or
-Neumann data. In that case $\mu_j=\lambda_j^2$.
+The first expansion below estimates how much of the spectral
+measure remains after removing the packets. The second determines
+the reference count before the sharp cutoff is restored.
 
 \begin{proposition}[Short-time expansion]\label{thm:short}
 For fixed sufficiently small $s_0>0$, chosen independently of
@@ -1742,8 +1901,8 @@ multiplier.
 Ivrii \cite[Theorem~7.1.7(i), (7.1.40), and Remark~7.1.10(i)]{I1}.
 The problem is elliptic there. The decaying principal normal mode
 has nonzero value and nonzero normal derivative at the wall. The
-order-zero Robin term enters the scaled derivative condition with a
-factor $h$, leaving the Neumann principal row. Thus each principal row satisfies the complementing condition. On the
+order-zero matrix $\Sigma$ enters the scaled derivative condition
+with a factor $h$, leaving the Neumann principal row on the range of $Q$. Thus each principal row satisfies the complementing condition. On the
 enlarged band the resulting spectral projector errors are of
 arbitrary order, with arbitrary decay in the tangential cutoff
 radius. Integration by parts in energy against the cutoff times
@@ -1768,8 +1927,25 @@ In the elliptic zone that space is spanned by
 $e^{-\gamma x_n}$, $\gamma=(|\xi'|_y^2-E)^{1/2}$. Its principal
 Dirichlet and inward derivative traces are $1,-\gamma$, respectively,
 and its normal flux is zero. Either trace thus controls the
-one-dimensional space in \cite[Definition~3.1.4]{I1} by increasing
-the trace constant. Openness \cite[Proposition~3.1.5]{I1} and
+scalar space in \cite[Definition~3.1.4]{I1} by increasing
+the trace constant. More explicitly, in (3.1.26) the principal
+boundary rows have zero derivative in our momentum directions.
+Near glancing the tangential derivative of $-p$ in the chosen
+direction is uniformly positive, including on the decaying side.
+With zero normal flux the boundary penalty on the right is
+nonpositive there. Near the two normal roots the normal solution
+space in $L^2$ is zero, and Definition~3.1.3 assigns a separate
+number to each distinct real root. For rank $r_0$ the frozen problem splits into
+these scalar rows in an orthonormal basis adapted to $P(y)$.
+In local smooth frames of the two ranges take only their independent
+rows, of orders zero and one, omitting empty blocks. The row counts
+then sum to $r_0$ as required in (7.1.11). This choice changes no
+interior principal symbol.
+The same multidirection works for every row. The normal principal
+coefficient is invertible, and Green's formula pairs the two trace
+spaces with their complementary normal data as in (7.1.14) of
+\cite{I1}. This verifies the boundary assumptions in addition to
+the smoothness and self-adjointness specified there. Openness \cite[Proposition~3.1.5]{I1} and
 compactness give a finite partition in charts and momenta, shrinking
 the energy band if needed. Take a common small time. The support
 patches can be fixed before inserting $\psi$. Its derivatives affect
@@ -1783,9 +1959,7 @@ By (3.3.43) of \cite{I1}, the operation in (7.2.68) is
 Integrate its uniform
 expansion over the remaining compact tangential chart. Add both
 time signs as in \cite[\S~7.2.5]{I1}, taking the difference of the
-two boundary values. For the interior term apply Proposition~4.3.9
-of \cite{I1}. On this positive band $2\xi\ne0$ on the energy
-surface, giving momentum microhyperbolicity. For a regular coefficient $w$ on the band the convolution,
+two boundary values. For a regular coefficient $w$ on the band the convolution,
 up to the Fourier normalization, is
 \[
  \int s_0\widehat\chi(s_0\tau'/h)w(E-\tau')\,d\tau'
@@ -1795,10 +1969,26 @@ up to the Fourier normalization, is
 Here one may localize smoothly within the enlarged band. The mass
 uses $\chi(0)=1$ and the linear moment vanishes by evenness. Thus
 the boundary prefactor $h^{1-d+j}$ gives order $h^{2-d+j}$ in the
-density and the interior prefactor $h^{-d+j}$ gives $h^{1-d+j}$.
-Retaining $j=0$ at the boundary and $j=0,1$ in the interior leaves
-$O_\psi(h^{3-d})$. This argument imposes no order of contact at
-glancing.
+density. Keeping its $j=0$ term leaves $O_\psi(h^{3-d})$.
+
+For the free part of the decomposition in \cite[\S~7.2.1]{I1}
+we take the Cartesian Laplacian extended across the wall. The
+same free kernel works on interior charts. On the enlarged energy
+band classical speeds are bounded, and the Fourier phase
+$(x-y)\cdot p-t|p|^2$ is nonstationary in $p$ across the fixed
+chart margins for sufficiently small time. Thus the extension is
+local to arbitrary order. After summing the partition, undoing the
+coordinate conjugations and removing the energy cutoff by Schwartz
+decay, the free diagonal contributes
+\[
+ \frac{r_0\int_\Omega\psi\,dx}{(2\pi h)^d}
+ \int_{\R^d} k_{s_0}\big((E-|p|^2)/h\big)\,dp
+ = h^{1-d}\mathcal A'(E)+O_\psi(h^{3-d}).
+\]
+Here polar integration gives the density
+$\tfrac d2\omega_d E^{d/2-1}$ and evenness kills the term linear
+in $h$. In particular there is no free contribution at the next
+order. No contact order at glancing was used.
 
 \emph{Identification of the densities.} Denote the two density coefficients
 by $\mathfrak a_0(E),\mathfrak a_1(E)$. For a test function $f$ compactly supported in the
@@ -1830,9 +2020,9 @@ $O_\psi(h^{2-d}(1+|\log h|))$. Comparison with the weighted mixed
 heat trace \cite[(5.27)--(5.30)]{Vas}
 \[
 \begin{split}
- \Tr(\psi e^{-P_h})={}&(4\pi)^{-d/2}h^{-d}\int_\Omega\psi\,dx\\
+ \Tr(\psi e^{-P_h})={}&r_0(4\pi)^{-d/2}h^{-d}\int_\Omega\psi\,dx\\
  &+\tfrac14(4\pi)^{-(d-1)/2}h^{1-d}
- \left(\int_{\Gamma_R}\psi\,dS-\int_{\Gamma_D}\psi\,dS\right)
+ \int_Y\psi\,\operatorname{tr}(Q-P)\,dS
  +O_\psi(h^{2-d})
 \end{split}
 \]
@@ -1855,6 +2045,35 @@ and similarly for $\mathcal B$, since both primitives vanish at zero.
 This also accounts for the logarithmic error allowed when $d=2$.
 \end{proof}
 
+\paragraph{A unit frequency band on the boundary.}
+For the full Hodge Laplacian, or any smooth mixed problem above,
+\eqref{eq:bandmass} holds for the ordinary boundary trace of the
+nonnegative modes. Here it is important to take a trace \emph{on}
+the wall, in place of integration in the normal variable. We give
+the details of the change in order. In the same partition use
+\cite[Theorem~7.2.17(ii), (7.2.69)]{I1}, with zero derivative
+indices, taking the value row in both Cauchy data. In particular
+this is the boundary diagonal $\Gamma'_{x'}$ in part (ii), not
+the pointwise interior estimate (7.2.66) of part (i), which
+would impose equality of the normal directions. The hypotheses
+on the multidirection are identical. On the wall the same free
+diagonal integral, now integrated against surface area in place of
+$\psi\,dx$, is $O(h^{1-d})$. For the reflected part
+the prefactor is now $h^{-d+j}$, and integration against
+$s_0\widehat\chi(s_0\tau'/h)$ again gives a factor $h$.
+The high tangential cutoff estimate (7.1.40) is valid up to the
+wall. The spectral tails remain negligible since the form trace
+inequality bounds each squared boundary norm by $C(1+|\mu_j|)$.
+Consequently
+\[
+ \sum_j k_{s_0}(1/h-h\mu_j)\|\phi_j|_Y\|_2^2=O(h^{1-d}).
+\]
+For $h=1/u$, $u\ge2$, $|\sqrt{\mu_j}-u|\le1$ implies
+$|1/h-h\mu_j|\le3$. Choose $s_0$ small enough for $k_{s_0}$ to be
+positive throughout $[-3,3]$. Positivity gives \eqref{eq:bandmass}.
+Subcollections inherit it, and a fixed speed change only requires
+covering an interval of fixed length by finitely many unit bands.
+
 \section{Positive trace subtraction and the sharp cutoff}\label{sec:tauber}
 
 The packets used in Lemma~\ref{thm:packet} form part of a positive
@@ -1864,24 +2083,34 @@ short-time density is obtained by subtraction.
 
 \subsection{A positive decomposition}\label{sec:positive}
 
-For $z=(x,v)\in G$, let $\gamma_z$ be the spectral measure of $P_h/h$ in
-$g^\Omega_{x,\rho v}$, integrated in $\rho$ against $\theta(\rho)\rho^{d-1}d\rho$.
-Choose $0\le\theta\le1$ smooth, compactly supported in $(1/2,2)$ and equal to one near 1. Its total mass is
-bounded uniformly. The analogous free measure is $\gamma_z^0$. The resolution of the
-identity
+First take $\psi=|\varphi|^2$. Every smooth complex weight is a
+linear combination of such weights, since for real $f$ one has
+$4f=(f+1)^2-(f-1)^2$. Let $\{e_i\}_{i=1}^{r_0}$ be a fixed
+orthonormal basis. Sum the spectral measures of $P_h/h$ in
+$(\varphi g_{x,\rho v}e_i)^\Omega$ over this basis and integrate in
+$\rho$ against $\theta(\rho)\rho^{d-1}d\rho$, where
+$0\le\theta\le1$ is smooth, supported compactly in $(1/2,2)$
+and equal to one near 1. For $z=(x,v)\in G$ write $\gamma_z$
+for the resulting measure and $\gamma_z^0$ for its whole-space
+counterpart. Their total masses are bounded uniformly.
+
+Plancherel on the zero extension, followed by integration of the
+translated squared Gaussian, gives for $u\in L^2(\Omega;\mathbb C^{r_0})$
 \[
-(2\pi h)^{-d}\int_{\mathbb R^{2d}}
-             |g_{x,p}^\Omega\rangle\langle g_{x,p}^\Omega|\,dx\,dp=I
+ (2\pi h)^{-d}\sum_i\int_{\R^{2d}}
+ |\langle u,(\varphi g_{x,p}e_i)^\Omega\rangle|^2\,dx\,dp
+ =\int_\Omega |\varphi|^2 |u|^2\,dx .
 \]
-follows by Plancherel on the zero extension of a test vector. Thus
+Restriction of this integral to the retained centers and directions,
+with multiplier $\theta$, decreases it. Apply the identity to each
+eigenfunction and sum on bounded spectral intervals. Thus
 \begin{equation}\label{eq:positive}
-d\varpi_{\rm rest}=d\varpi_h-(2\pi h)^{-d}\int_G d\gamma_z\,dL(z)\ \ge0 .
+ d\varpi_{\rm rest}=d\varpi_h^\psi-(2\pi h)^{-d}
+                     \int_G d\gamma_z\,dL(z)\ \ge0 .
 \end{equation}
-There is no symbol regularity requirement on $G$. Equivalently, for each normalized
-eigenfunction the integrated
-squared overlaps with the retained packets, including the factor
-$(2\pi h)^{-d}$, are at most one. Summing over eigenfunctions on any
-bounded spectral interval proves the measure inequality.
+There is no regularity requirement on the boundary of $G$.
+Multiplication of the packet by the amplitude before propagation
+is what gives exact positivity for the weighted subtraction.
 
 \subsection{Uniform local convolutions}\label{sec:convolve}
 
@@ -1894,8 +2123,11 @@ it is bounded. Its $L^1$ norm after division by $it$ is therefore
 $O(1+\log(T/s_0))$.
 
 For the free packet the spectral variable is $|\rho v+\delta\zeta|^2/h$,
-where $\zeta$ has distribution $|\widehat g(\zeta)|^2d\zeta$ in the
-unitary Fourier convention. If $|\delta\zeta|\le1/8$, then
+where the measure of $\zeta$, summed over the basis, is
+$r_0|\widehat{g_{\varphi,x}}(\zeta)|^2d\zeta$ in the unitary Fourier
+convention, with $g_{\varphi,x}(Z)=\varphi(x+\delta Z)g(Z)$. This profile is
+independent of $\rho$. Its squared norm is $\psi(x)+O(\delta)$
+by the mean value theorem and the first moment of $|g|^2$. If $|\delta\zeta|\le1/8$, then
 $E=|\rho v+\delta\zeta|^2$ increases with $\rho$ on the support of $\theta$.
 The pushforward of the radial weight has density
 \[
@@ -1911,7 +2143,7 @@ $\delta\zeta$ and the identity $\theta=1$ near $1$. The excluded
 $\zeta$ have mass $O(h^M)$ for every $M$. Hence, uniformly for $hu$ close to $1$,
 \begin{equation}\label{eq:freeconv}
 \begin{split}
- (k_T*d\gamma_z)(u)&=\tfrac h2(hu)^{d/2-1}+O(h^{3/2}),\\
+ (k_T*d\gamma_z)(u)&=\tfrac h2 r_0\psi(x)(hu)^{d/2-1}+O(h^{3/2}),\\
  ((F_T-F_{s_0})*d\gamma_z)(1/h)&=O(h^2).
  \end{split}
 \end{equation}
@@ -1919,7 +2151,7 @@ For the first equality use the density $hD_\zeta(hu)$, whose derivative
 in $u$ is $O(h^2)$. Convolution against $k_T$ changes it by $O(h^2)$
 because the absolute first moment is uniformly bounded. The change of
 variables contributes $O(h\delta)$ after integration against
-$|\widehat g|^2$. The tail absorbs $\|k_T\|_\infty=O(T)$.
+the uniformly Schwartz Fourier densities. The tail absorbs $\|k_T\|_\infty=O(T)$.
 For the second equality, $F_T-F_{s_0}$ is odd and has zero integral.
 Its absolute first moment is uniformly bounded, since
 $|H-F_T|(u)\le C_m(1+T|u|)^{-m}$ for the step function $H$. Pairing it with the same
@@ -1938,12 +2170,11 @@ second line gives
 |((H-F_{s_0})*d\gamma_z)(1/h)|\le Ch/\Tobs(z)+Ch^2 .
 \end{equation}
 For the remainder measure use \eqref{eq:short}, \eqref{eq:positive} and the first line
-of \eqref{eq:freeconv} at $T=s_0$. Since
-$(2\pi)^{-d}\meas(X)/2=\mathcal A'(1)$, the leading interior term
-cancels over the full phase space. In fact,
+of \eqref{eq:freeconv} at $T=s_0$. The leading interior term cancels
+over the full phase space, since
 \[
- \mathcal A'(hu)-\frac{\meas(G)}{2(2\pi)^d}(hu)^{d/2-1}
-   =\frac{\meas(X\setminus G)}{2(2\pi)^d}(hu)^{d/2-1}.
+ \mathcal A'(hu)-\frac{r_0(hu)^{d/2-1}}{2(2\pi)^d}\int_G\psi(x)\,dL
+ =\frac{r_0(hu)^{d/2-1}}{2(2\pi)^d}\int_{X\setminus G}\psi(x)\,dL .
 \]
 The boundary density is $O(h^{2-d})$ and the integrated packet error is
 $O(h^{3/2-d})$. Thus
@@ -1953,15 +2184,16 @@ $O(h^{3/2-d})$. Thus
 \]
 throughout the same neighborhood. Positivity and the identical interval summation bound
 the step error at $1/h$ by this last upper bound. The far tails are $O(h^M)$ for
-arbitrary $M$ by $0\le\varpi_{\rm rest}\le\varpi_h$, the polynomial counting bound and
+arbitrary $M$ by $0\le\varpi_{\rm rest}\le\varpi_h^\psi\le
+\|\psi\|_\infty\varpi_h^1$, the polynomial counting bound and
 Schwartz decay of the step error away from zero. This is the only estimate needed on the
 omitted packets.
 
 Combine \eqref{eq:short}, \eqref{eq:positive}, \eqref{eq:step} and \eqref{eq:budget}.
-Since $(H*d\varpi_h)(1/h)=N_b(h^{-1})$,
+Subtracting the two terms of the smoothed count gives
 \[
 \begin{aligned}
- h^{d-1}|R_b(h^{-1})|
+ h^{d-1}|R_A^\psi(h^{-1})|
  &\le C\left(\int_G \Tobs^{-1}\,dL +
       \meas(X\setminus G)+\sqrt h+h(1+|\log h|)\right)\\
  &\le C'\left(L^{-1}+\int_X W_{L,\varepsilon}\,dL+\sqrt h+h(1+|\log h|)\right).
@@ -1971,8 +2203,118 @@ Since $\sqrt h+h(1+|\log h|)=O(1/L)$, this proves \eqref{eq:dynamic} for large $
 c_{\Omega,\beta}\log(1/h)$. For bounded $L$ use the same fixed-time Tauberian bound on
 the total measure, giving $O(h^{1-d})$. For larger $L\le\log(1/h)$ apply the result at
 $\lfloor c L\rfloor$ with $0<c<\min(1,c_{\Omega,\beta})$. Monotonicity of $W$ in $L$ and
-a change of constant prove \eqref{eq:dynamic} as stated. This completes the proof of
-Theorem~\ref{thm:C}.
+a change of constant prove \eqref{eq:dynamic} for the smooth mixed
+problem, first for squares and then by linearity.
+
+\subsection{Bounded Robin terms and weighted projectors}\label{sec:rough}
+
+Ordering two forms controls their counts but need not order their
+spectral projectors. We compare the subspaces themselves. In fact
+let $A_0$ have the given smooth projection and zero Robin term,
+and let $A_1$ add any bounded self-adjoint operator $S_1$ on the
+free $L^2$ boundary data. Write $E_i(R)$ for the corresponding
+projectors through $R^2$, with the same endpoint convention. We claim
+\begin{equation}\label{eq:nuclear}
+ \|E_1(R)-E_0(R)\|_{\mathfrak S_1}
+ \le C R^{d-1}\mathcal E_\beta(R).
+\end{equation}
+Here $\mathfrak S_1$ denotes trace norm, and $C$ is uniform for
+$\|S_1\|\le M$. Pairing with multiplication by $\psi$ proves the
+remaining weighted assertion of Theorem~\ref{thm:C}. This also
+allows nonlocal boundary forms, for which there need be no specular
+propagation theorem.
+
+Let $\Gamma$ be boundary restriction. For an orthonormal eigenbasis
+$A_1 f_j=\nu_j f_j$ one has
+\begin{equation}\label{eq:roughmass}
+ \sum_{\nu_j\le R^2}\|\Gamma f_j\|^2\le C R^d .
+\end{equation}
+Indeed let $A_-$ and $A_+$ have boundary operators $-(M+1)I$ and
+$MI$ on the free components. Jensen's inequality on each $f_j$
+as in \eqref{eq:jensen}, and form ordering, give
+\[
+ t\sum_j e^{-t\nu_j}\|\Gamma f_j\|^2
+ \le Z_{A_-}(t)-Z_{A_1}(t)
+ \le Z_{A_-}(t)-Z_{A_+}(t)=O(t^{1-d/2}).
+\]
+The first two smooth heat coefficients agree. Take $t=R^{-2}$.
+The smooth counting estimates and the same ordering give
+$|\operatorname{rank} E_1-\operatorname{rank} E_0|
+\le C R^{d-1}\mathcal E_\beta(R)$, and both ranks are $O(R^d)$.
+
+Put $P_1=E_1(R)$, $P_0=E_0(R)$. It suffices to bound
+$\|(I-P_0)P_1\|_{\mathfrak S_1}$ and the rank difference.
+Indeed $P_1-P_0=(I-P_0)P_1-P_0(I-P_1)$, and the two terms have
+the same singular values apart from zeros and the excess unit
+values accounted for by the ranks. This follows by subtracting
+$P_iP_{1-i}P_i$ from the identity on each range, since the two
+compressions have the same nonzero spectrum.
+
+Discard the reference frequencies between $R$ and $R+u$,
+$u=1/\log R$, at a trace norm cost bounded by their number,
+$O(R^{d-1}\mathcal E_\beta(R))$ by the smooth result and the
+frequency comparison below (include the lower endpoint for a
+strict cutoff). Use reference bands $F$ with
+$s=\sqrt{A_0}$ in $(R+v,R+2v]$, $v=2^j u$, $j\ge0$,
+where $F$ also denotes the band projection. On these separated
+subspaces the form identity gives
+\[
+ FP_1=-\int_0^\infty
+ (\Gamma F e^{-t(A_0-R^2)})^* S_1
+ \Gamma e^{t(A_1-R^2)}P_1\,dt .
+\]
+Indeed on eigenvectors this divides the negative boundary matrix
+element by $s^2-\nu_j$. All exponentials here act on the indicated
+finite ranges. For $v\le R$ the product of the two Hilbert--Schmidt
+norms bounds the integrand in trace norm up to $M$. By
+\eqref{eq:bandmass} and \eqref{eq:roughmass}, integration gives
+\[
+ \|FP_1\|_{\mathfrak S_1}
+ \le C\frac{((1+v)R^{d-1})^{1/2} R^{d/2}}{Rv}.
+\]
+The dyadic sum is $O(R^{d-3/2}/u)$.
+For $v>R$ use the multiplicative trace inequality
+$\|\Gamma g\|^2\le C\|g\|_2\|g\|_{H^1}$, obtained by integrating
+the normal derivative of a cutoff times $|g|^2$ in a collar.
+Thus $\|\Gamma F\|\le C v^{1/2}$. On the other side
+$\|\Gamma P_1\|_{\mathfrak S_1}\le C R^d$ by rank and
+\eqref{eq:roughmass}. The gap is at least $v^2$, so the tail
+sums to $O(R^{d-3/2})$. This proves \eqref{eq:nuclear} since
+$\mathcal E_\beta(R)\ge1/\log R$.
+
+\subsection{Transfer to the constrained systems}\label{sec:transfer}
+Two elementary observations allow us to keep the same exponent
+$\beta$. For any fixed $0<c_1<c_2$ and $\beta<\beta'<1/2$,
+\[
+ \mathcal E_{\beta'}(u)\le C\mathcal E_\beta(\lambda)
+ \quad(c_1\lambda\le u\le c_2\lambda),\qquad
+ \mathcal E_\beta(\lambda)\ge1/\log\lambda .
+\]
+Indeed $u^{-\beta'}\le\lambda^{-\beta}$ for large $\lambda$.
+Replace each admissible $L$ by $\max(2,\lfloor L/2\rfloor)$,
+which is admissible at $u$, and use monotonicity in both cutoffs
+in \eqref{eq:W}. The second assertion follows from $L\le\log\lambda$.
+
+In a Cartesian frame the full Euclidean Hodge Laplacian is the
+componentwise Laplacian. Its principal projections and smooth
+order-zero terms were identified in Section~\ref{sec:hodge}.
+For the absolute condition one can also conjugate by the Hodge star.
+Hence the smooth estimate applies to the full counts. Removing
+harmonic spaces costs $O(1)$. The exact identities \eqref{eq:split}
+give the co-closed estimates by finite subtraction. Speed changes in
+\eqref{eq:maxwell}, and in the reference counts of
+Section~\ref{sec:systems}, are covered by the first observation.
+
+Finally use \eqref{eq:bracket} for the boundary forms
+\eqref{eq:curvature} and $K-2\mu W$ of Section~\ref{sec:friction}.
+The unit band estimate at the end of Section~\ref{sec:short}
+applies to the split Hodge bases. With $R=\lambda$ and
+$h=1/\log\lambda$ the dimension loss is
+$O(\lambda^{d-2}\log\lambda)$. Moving either reference polynomial
+by $h$ costs $O(\lambda^{d-1}/\log\lambda)$, and the reference
+remainder at the shifted frequency satisfies the first observation.
+This proves Theorem~\ref{thm:C}, without using any qualitative
+little-oh estimate.
 
 As a qualitative check, fix $L$ and let the tolerance decrease to
 zero. On a regular trajectory from an interior point, any sequence
@@ -1981,8 +2323,8 @@ a fixed impact count and a limiting time in $[0,L]$. This time is
 positive since the first flight has positive length. It cannot be an
 impact since the initial point is interior. Continuity on that flight
 therefore gives an exact return. With Theorem~\ref{thm:A}, dominated
-convergence in \eqref{eq:dynamic} and then $L\to\infty$ recover the
-Dirichlet and Neumann little-oh laws. To obtain a rate, we must estimate
+convergence in \eqref{eq:dynamic} and then $L\to\infty$ recover
+the corresponding little-oh laws, including \eqref{eq:weighted}. To obtain a rate, we must estimate
 the integral with $L$ growing.
 
 \section{Near returns from finite reflection jets}\label{sec:jets}
@@ -1991,7 +2333,7 @@ We prove \eqref{eq:sum} and \eqref{eq:quant}. The two states whose
 distance is tested in \eqref{eq:W} are interior states, up to the
 outgoing endpoint convention. Their time separation is free to vary.
 We first eliminate this variable and then bound the constants in the
-resulting sublevel estimates. This section is the only one that uses the finite jet obstruction.
+resulting sublevel estimates. This section is the only one that requires termination of the jet search.
 
 \subsection{The polynomial test and the first two periods}\label{sec:test}
 We state the precise finite system from \cite[Appendix A.1]{PW}.
@@ -2027,7 +2369,7 @@ of \cite[Appendix A.2--A.3]{PW} that the search stops matters here.
 Infeasibility for a single fixed configuration would leave open the
 possibility of configurations degenerating with the order.
 
-The last paragraph of \cite[Appendix A.3]{PW} gives a sublevel estimate
+Appendix A.7 of \cite{PW} gives a sublevel estimate
 for $B^q$ on a fixed compact regular collision set. The constant may
 depend on this set and on $q$. To sum over times we need to track that
 dependence as the set approaches glancing.
@@ -2067,41 +2409,116 @@ multiple of the period, which proves the inequality by truncation.
 
 \subsection{Orders attained by actual billiards}\label{sec:orders}
 
-For $q\ge2$ define
-\[
- N_{\rm exact}(d,q)=
- \max_{\Omega,\,z\in\operatorname{Fix}_{\rm reg}(B^q)}
-       \operatorname{ord}_z(B^q-\id),
-\]
-where the order is the first positive degree of a nonzero Taylor
-term, invariant under smooth changes of coordinates. The maximum
-ranges over smooth bounded Euclidean domains and includes repetitions
-of shorter orbits. A ball supplies examples for every $q$. We have
-\[
- N_{\rm exact}(d,q)\le N(d,q).
-\]
-Indeed use incoming lines at $P_1$ as coordinates, rotating to make
-$u_{0,d}\ne0$. This chart is conjugate to the outgoing chart by
-reflection. If the return agrees with the identity through degree
-$j$, the incoming line at $P_{q+1}$ agrees to that order with the
-initial one. Transverse intersection then gives $P_{q+1}=P_1$ and
-$u_q=u_0$ to that order. Truncating the true contacts and lengths
-solves $T_j(d,q)$, since each collision map is locally invertible
-and projection onto each contact point is a submersion. Hence the
-orders are bounded by the first infeasible index, so the maximum
-exists.
+For $q\ge2$ let $N_{\rm exact}(d,q)$ be the maximum of
+$\operatorname{ord}_z(B^q-\id)$ over smooth bounded tables and
+regular fixed points of $B^q$. Here the order is the first positive
+degree of a nonzero Taylor term and is invariant under a change of
+coordinates. Repetitions are allowed. We next identify exactly which
+order is tested by the polynomial system. The single-table index
+is $N_*$ of \cite[Appendix A.4]{PW}. We relate it to the independent
+test, for which one can save a derivative in the return map.
 
-Already $N_{\rm exact}(d,2)=1< N(d,2)$. In fact first-order
-closure would give $u_1=-u_0$ through degree one by the same
-length calculation as above. On an actual table
-$(u_0-u_1)\cdot\dif P_1=0$ identically. Its exterior derivative
-at zero would be $2\sum_j\dif u_{0,j}\wedge\dif P_{1,j}\ne0$
-by the incoming line calculation. The test $T_1$ omits
-this derivative of the normal equation.
+\begin{proposition}[Closing before truncation]\label{thm:closing}
+Let $q\ge2$ and $j\ge1$. The test $T_{j+1}(d,q)$ is feasible if
+and only if there is a closed regular polygon of positive edge lengths
+with a separate smooth mirror germ at each vertex such that the
+successive reflections on oriented lines agree with the identity
+through degree $j$. In this statement regular means transverse,
+with nonzero changes of direction. Intersections are local, with no first-hit
+condition. In particular
+\[
+ 1\le N_{\rm exact}(d,q)\le N(d,q)-1,\qquad
+ N_{\rm exact}(d,2)=1 .
+\]
+For independent germs the maximum order is $N(d,q)-1$, and
+$N_{\rm exact}(d,q)$ itself is computable.
+\end{proposition}
+\begin{proof}
+Begin with the germs. Use nearby incoming lines as parameters.
+Keep their first $q$ contacts but replace the last outgoing direction
+by the unit vector from $P_q$ to $P_1$. Use this same vector as
+the incoming direction at $P_1$. Because the final oriented line agrees
+with the input through degree $j$ and the closing length is positive,
+both replacements are $O(|s|^{j+1})$. Indeed the transverse projection
+of $P_1-P_q$ on the complement of the final direction vanishes through
+degree $j$. Use the actual distance $|P_1-P_q|$ on the last edge
+and compute the line coordinates $a,b$ from the replacement and
+$P_1$ in a chart with $u_{0,d}\ne0$.
+
+All unit and polygon identities now hold exactly. The normal equations
+are unchanged through degree $j$, which is all that $T_{j+1}$ asks.
+The line differential is unchanged since $j\ge1$. Each contact map
+has rank $d-1$ since intersection with a transverse germ identifies
+nearby lines with pairs of a point and a direction, and reflection in
+these coordinates is invertible. Truncating at $j+1$ proves feasibility.
+The extra degree comes from closing the polygon \emph{before}
+truncation, since the normal equations require one degree less.
+
+Conversely, take a solution of $T_{j+1}$. At each vertex rotate
+coordinates so that $n_i(0)$ has nonzero last component. Use the
+first $m$ coordinates $w$ of $P_i$, translated to zero, as part
+of a local parameter system $(w,t)$, by the rank condition. Write
+the last coordinate as $f(w,t)$. The $t$ equations give
+$n_{i,d}\partial_t f=O(|(w,t)|^{j+1})$. Hence its Taylor polynomial
+through degree $j+1$ depends only on $w$. Take that polynomial as
+a graph. The $w$ equations say that $n_i$ is normal to the graph
+through degree $j$. Since $2u_{i-1}\cdot n_i=|n_i|^2$ to that
+order, the incidence is transverse and the specular law holds
+through degree $j$. Starting with the lines $(a,b)$, uniqueness
+of each transverse intersection jet and the reflection formula now
+recover the prescribed positions and directions through degree $j$.
+The last line equals the first to that order. The initial line
+coordinates have invertible differential, so the result holds in
+line coordinates as claimed.
+
+Incoming lines are conjugate to outgoing section coordinates by
+intersection and reflection at the initial wall. A ball supplies a
+regular polygon of any period $q\ge2$, including a diameter for
+$q=2$. To verify $T_1$ at this polygon, choose
+first variations tangent to the marked walls so that the variations
+at $P_q,P_1$ are independent coordinates and those at each other
+vertex have rank $m$. Derive all lengths and unit directions from
+the varying edges. The line through the two varying endpoints
+has full rank by transverse intersection at both ends. This verifies
+$T_1$ without any first-order periodicity assumption. The equivalence
+and the first infeasible index give the bounds, including attainment
+for independent germs. In particular the two-edge calculation gives
+$N_{\rm exact}(d,2)=1$.
+
+To decide whether order at least $j+1$ is attained on a single
+table, add the following conditions to $T_{j+1}$. Partition the
+marks by equality of their centers. No center may lie in the open
+segment of an edge. At each distinct center prescribe one polynomial
+defining function $g$ of degree at most $j+1$, positive on the
+intended interior side, with unit gradient at the center. For every
+visit require $g(P_i)=0$ through degree $j+1$ and the specular
+formula with normal $\nabla g(P_i)$ through degree $j$, with
+$u_{i-1}(0)\cdot\nabla g(P_i(0))<0$. These are finite real
+polynomial tests after clearing the nonzero denominators, with
+finitely many partitions. The construction in the first paragraph
+shows necessity.
+
+For sufficiency use the common graphs just prescribed. They can
+be realized inside a large ball by deleting one small smooth closed
+obstacle at each distinct center. In local coordinates with interior
+above the graph, take a small sphere tangent from below. Replace its
+top cap near the center by the graph, interpolating the two heights
+by a smooth cutoff on a still smaller disk. To see that this creates
+no extra intersection, all incident half-edges lie above a common
+cone $x_d\ge c|x'|$ near the vertex, by strict transversality and
+finiteness. The graph is $O(|x'|^2)$ and the upper hemisphere has
+nonpositive height. Choose the replacement disk so small that the
+interpolant stays above the lower hemisphere. The spheres and caps
+can be confined to disjoint neighborhoods missing all nonincident
+edges. The complement inside the large ball is connected for
+$d\ge2$. Thus the selected intersections are first hits, persist
+locally and give the required jets. Testing $1\le j\le N(d,q)-2$
+and including the baseline order one computes the maximum.
+\end{proof}
 
 \begin{theorem}[Lower bounds at prescribed periods]\label{thm:orders}
 Put $m=d-1$ and $r=\lfloor q^{1/m}\rfloor$. For $r\ge3$ there is
-a positively curved smooth table with a regular orbit of least period
+a positively curved real-analytic table with a regular orbit of least period
 $q$ for which $B^q-\id$ vanishes through degree $r-2$. In particular,
 \begin{align*}
  N_{\rm exact}(2,q)&\ge q-1 &&(q\ge2),\\
@@ -2270,6 +2687,24 @@ intersection of the supporting half-spaces, as is seen by taking
 a closest boundary point to an exterior point). In particular the
 chords used above are first flights. The construction preserves
 dihedral symmetry and the vertices are distinct.
+
+\emph{Analytic realization.} The resulting smooth surface has a
+positive smooth radial function on the unit sphere by $C^1$ closeness.
+Approximate this function in $C^{q+2}$ by polynomial restrictions,
+matching its jets through degree $q+1$ at all vertices. Here are
+details of the interpolation. A smooth compactly supported extension
+to an annulus, convolved with a narrow Gaussian, is entire on
+complex space and approximates the extension in $C^{q+2}$ on the
+sphere. Taylor polynomials give the same density. The finite jet
+evaluation map on smooth functions is onto by disjoint cutoffs.
+Its image on polynomial restrictions is a dense linear subspace
+of a finite-dimensional space, hence the whole space. Fix a linear
+right inverse there with polynomial values and correct the vanishingly
+small jet errors. Averaging over the finite symmetry group preserves
+the matched jets. The radial graph is real analytic and retains
+positive curvature and strict support by $C^2$ closeness. The local
+graph jets still agree through degree $q+1$, so reflection jets
+through degree $q$ are unchanged.
 \end{proof}
 
 For $d=2$, $q\ge3$, the dihedral construction gives vanishing
@@ -2280,13 +2715,105 @@ $x_1^q$. The same insertion calculation at $K=q-1$ changes the
 coefficient of $z_1^q$ in the Hamiltonian by $2aq/2^q$ per unit
 change, since this harmonic survives the sum. Avoiding at most one
 coefficient suffices. For odd $q$ this last perturbation need not
-preserve reflection symmetry. For $q=2$ the separate two-hit
-argument already gives exact order one.
+preserve reflection symmetry. The analytic approximation then averages
+over the cyclic group only. For $q=2$ the separate two-hit
+argument already gives exact order one. For $q=4$ repetitions change the picture. Among two-bounce orbits
+the sharp orders of $B^4-\id$ are $7,5,3$ in dimensions $2,3,\ge4$,
+respectively \cite[Appendix A.6]{PW}. The two-step differential
+at a fourth-iterate identity differential is $-I$, outside the
+nonresonance assumption (B1) of Jin and Zhang \cite{JZ}.
+The same sharp orders occur on positively curved analytic tables.
+Indeed the facing graph jets in that proof, at unit separation,
+both have quadratic part $|x|^2/2$. Prescribe their jets through
+order eight at the two poles of a sphere of radius $1/2$. The
+logarithmic cutoff and polynomial interpolation above apply without
+symmetry averaging, preserving all reflection coefficients through
+degree seven and making the diameter a first flight. This application
+uses the explicit jets and upper bounds of \cite[Appendix A.6]{PW},
+independently of its formal path theorem.
 
-Even with sublevel constants equal to one, a hypothetical order
-$e^q$ would give $\lambda^{-\beta/e^q}\to1$ for
-$q\asymp(\log\lambda)^\alpha$ and any fixed $\alpha>0$. This example
-concerns the inference from a finite order to a rate. No upper growth bound on the indices follows from these examples.
+\subsection{The exact order for triangles}\label{sec:triangles}
+
+The single-table values for periods two and three are also proved
+in \cite[Appendix A.5]{PW}. We give a direct proof for triangles
+which determines the independent test index as well. The computation is a finite-order version of the
+curvature identity of Wojtkowski \cite[\S~4, (9)--(11)]{Woj}.
+See also Merenkov and Zharnitsky \cite[Proposition~4.1]{MZ}
+for the planar identity at a fixed point with identity differential,
+and Vorobets \cite{Vor} for the measure-zero theorem in arbitrary
+dimension. To use the identity at a single orbit we need to control
+its error at nearby triangles that need not be periodic.
+
+\begin{proposition}\label{thm:triangle}
+For all $d\ge2$, $N_{\rm exact}(d,3)=2$ and $N(d,3)=3$.
+\end{proposition}
+\begin{proof}
+In the polygon construction of Theorem~\ref{thm:orders} take $q=3$
+and all $k_j=1$. The linear calculation alone gives $M^3=I$,
+with curvatures $1/4,1,\ldots,1$. The same realization gives a
+positively curved analytic table, so $T_2$ is feasible.
+
+Suppose conversely that three independent mirrors give an identity
+through degree two. The reference triangle is noncollinear since three
+reversals on a line cannot recover the initial orientation. Take local coordinates $w$,
+centered at the orbit, consisting of the first two marks $P_1,P_2$.
+Their oriented chord and inverse reflection at $P_1$ determine the
+input line. The third mark $P_3=P_3(w)$ is obtained by reflection
+at $P_2$. Let $S$ be perimeter on the product of the three mirrors,
+$\ell_{ij}=|P_i-P_j|$, and $H_{ij}$ the blocks of its Hessian in
+the product metric.
+
+At $(P_1,P_2,P_3(w))$ one has $\nabla S=O(|w|^3)$. Indeed closing
+the last edge changes its direction and the input direction by
+$O(|w|^3)$, and each gradient is the tangential part of a direction
+difference. Differentiating this smooth defect in $P_1$ with $P_2$
+fixed gives $H_{i1}+H_{i3}D_1P_3=O(|w|^2)$ for $i=1,2$. Hence
+\begin{equation}\label{eq:triangle}
+ H_{11}=H_{13}H_{23}^{-1}H_{21}+O(|w|^2).
+\end{equation}
+Here the mixed blocks are invertible by transversality, as also
+seen in the following calculation.
+
+Set $a_i=\cos(\theta_i/2)$ for the interior angles $\theta_i$.
+Choose the mirror normals to point along incoming minus outgoing
+velocity at the reference triangle. At the nearby triangles they
+differ by $O(|w|^3)$ from the normalized differences of the two
+directed chord velocities. Use as first tangent vector the
+normalized sum of the two directed unit velocities and complete
+by a common orthonormal frame perpendicular to the triangle,
+adjusting the frames by $O(|w|^3)$ on the mirrors. In these frames
+\[
+ H_{ij}=\ell_{ij}^{-1}
+ \operatorname{diag}(a_i a_j,-I_{d-2})+O(|w|^3),\qquad i\ne j .
+\]
+Indeed the cross derivative of chord length is minus the pairing
+of the projections perpendicular to the chord, divided by its
+length. The in-plane projections have opposite signs and lengths
+$a_i,a_j$. This also shows why transverse directions cannot
+alter the first entry in \eqref{eq:triangle}.
+
+Fix $P_1$ and turn the outgoing direction by $t$ in the original
+triangle plane. The input line remains in that plane, so $P_3$
+is within $O(t^3)$ of it by the assumed return. The first tangent
+at $P_1$ is fixed to this order. Let $k$ be its normal curvature
+with the chosen outward normal, using the sign convention of
+Section~\ref{sec:systems}. The first entry of $H_{11}$ is
+$a_1^2(\ell_{12}^{-1}+\ell_{13}^{-1})-2a_1 k+O(t^3)$.
+The two projected squared lengths give the first term and the
+ambient gradient has outward component $2a_1+O(t^3)$.
+Equation \eqref{eq:triangle} equates this to
+$a_1^2\ell_{23}/(\ell_{12}\ell_{13})+O(t^2)$.
+The cosine law gives
+$S(\ell_{12}+\ell_{13}-\ell_{23})=4\ell_{12}\ell_{13}a_1^2$,
+whence
+\[
+                         k S=2a_1^3+O(t^2).
+\]
+But $S'(0)=0$ by stationarity. For the departing unit vector $v(t)$
+we have $a_1(t)=|v(t)\cdot\nu_1|+O(t^3)$. Thus $a_1'(0)\ne0$,
+since normal departure would make the triangle collinear. This contradiction excludes $T_3$
+by the jet equivalence in Proposition~\ref{thm:closing}.
+\end{proof}
 
 \subsection{Closing the last flight}\label{sec:close}
 
@@ -2351,21 +2878,20 @@ Use $w=(x',\xi)$, holding $x_d$ fixed. For the lower bound also require $l_q\ge 
        |\partial_{v/|v|}^{\,j} F_i|>0
 \end{equation}
 where order zero means the value. Indeed the integer grid detects every homogeneous
-polynomial of degree at most $n$ by univariate interpolation in each variable. If the
-maximum vanished, the two closing equations of \eqref{eq:test} would hold through order
-$n$. Its initial line variables are $a_{\rm line}=\xi,\ b_{\rm line}=x'-\xi x_d$, with
-invertible differential in $w$. To verify the remaining ranks in \eqref{eq:rank},
-realize each prescribed jet by a polynomial defining function near its center.
-From oriented lines to pairs (transverse intersection, incoming direction) the map is a
-local diffeomorphism, with inverse taking the line through the point. Reflection at a
-fixed point is invertible on directions and so is this operation on the bundle of pairs.
-At the next hit the same reasoning applies, on the chosen local branch. Therefore each
-$P_i$ has rank $d-1$ in $w$. Truncate in the translated variables $s=w-w_{\rm center}$.
-The initial line identities then hold to the required order. The normal
-equations follow by differentiating the incidence equations and using the reflection
-law, and every direction change is nonzero. Positive lengths, including the closing
-length, finish a solution of $T_n(d,q)$, a contradiction. The argument permits
-coincident spatial centers belonging to different formal mirrors.
+polynomial of degree at most $n$ by univariate interpolation in each variable. Suppose the
+maximum vanished. The case $q=1$ is excluded by $l_q>0$.
+For each prescribed defining jet take its polynomial representative,
+which defines a regular local mirror at the hit. The incoming line
+variables are $a_{\rm line}=\xi$, $b_{\rm line}=x'-\xi x_d$, with
+invertible differential in $w$. The jets in the box are those of
+these actual local intersections. The two components of the defect
+say that the last direction agrees with the first and the last line
+passes through $P_1$, both through degree $n$. Thus the return on
+oriented lines agrees with the identity through degree $n$.
+Proposition~\ref{thm:closing} gives a solution of $T_{n+1}$.
+Since $n+1\ge N(d,q)$, truncation contradicts infeasibility.
+This step is why a test for independent germs suffices even as
+distinct contacts approach the same point.
 
 \begin{definition}\label{def:order}
 Let $A(d,q)$ be the first integer $A\ge1$ for which on \emph{all} the boxes above, for
@@ -2486,19 +3012,27 @@ Theorem~\ref{thm:D}. Bounded $L$ and the case $\Psi_\Omega=1$ are covered by the
 fixed-time bound at the end of Section~\ref{sec:step}. The estimates
 are uniform in $q\le L$ once $L$ exceeds a domain-dependent threshold.
 
-\section{Real-analytic convex boundaries}\label{sec:analytic}
+A finite order by itself gives little information about the size of
+the saving. Even with sublevel constants equal to one, a hypothetical
+order $e^q$ would give $\lambda^{-\beta/e^q}\to1$ for
+$q\asymp(\log\lambda)^\alpha$ and any fixed $\alpha>0$.
 
-For the remaining assertion \eqref{eq:analytic} of
+\section{Analytic convex tables and algebraic walls}\label{sec:analytic}
+
+For \eqref{eq:analytic} and \eqref{eq:algebraic} of
 Theorem~\ref{thm:D}, we return to \eqref{eq:dynamic} and dispense with
-both inputs of \cite{PW}. Suppose $\Omega$ is convex and $Y$ is
-real analytic. Let $\kappa=1$ for positive definite second fundamental
-form and $\kappa=2$ otherwise. The distinction arises in the complex
-radius of the iterated collision map. The argument will propagate
-a single lower bound near grazing to an integral bound on a connected
-part of the real section.
+both inputs of \cite{PW} in the convex analytic case.
+Until Section~\ref{sec:nonconvex} suppose $\Omega$ is convex and $Y$ is
+real analytic. A direct product of the inverse
+incidences can cost $\exp(C L^2)$ in $L$ reflections. That bound
+counts the same grazing singularity repeatedly. We work instead
+with transverse variations of oriented lines, measuring angular
+variation over one chord. The resulting cost is $\exp(C L)$ even
+where curvature vanishes. This scale determines how far we must
+propagate a lower bound on the connected real section.
 
 Ivrii \cite[Theorems~7.4.17 and 7.4.19, pp.~696--697]{I1}
-gives two comparisons. The first, under the strong convexity hypotheses
+gives two comparisons. The first, attributed there to Vassiliev, under the strong convexity hypotheses
 of Theorem~7.4.10 and analyticity, gives qualitative nullity of
 periodic trajectories meeting the wall. In a bounded Euclidean table
 every straight trajectory meets it. The second gives a stronger
@@ -2507,6 +3041,11 @@ elliptic annulus, ball or spherical annulus. The first supplies no
 quantitative near-return estimate and the second is specific to those
 tables. For \eqref{eq:analytic} we need such an estimate also for
 general analytic convex tables, including points of zero curvature.
+For comparison, Weinreich \cite[Theorem~1.5]{Weinreich} proves
+qualitative nonperiodicity for planar algebraic tables with
+algebraically independent coefficients, allowing nonconvex tables.
+In \eqref{eq:algebraic} convexity provides a single real branch
+and the degree controls its complex valency.
 
 \subsection{Comparable incidences at both ends of a chord}\label{sec:chords}
 
@@ -2539,39 +3078,106 @@ incidences. The chord length is comparable to $s$, so both incidences
 are comparable to $sH_s$. The bounds $c s^{k_0-2}\le H_s\le C$
 give \eqref{eq:chord} and comparability.
 
+\subsection{Transverse variations at a flat point}\label{sec:variation}
+
+At a hit $y$ let $\alpha$ be the incidence and let $\ell_-,\ell_+$
+be the incoming and outgoing lengths. For a short incoming chord
+let $e$ be the unit tangential direction of travel at $y$. Write
+$\mathrm{II}$ for the nonnegative second fundamental form with
+outward normal. We claim
+\begin{equation}\label{eq:balance}
+ \ell_+\asymp\ell_-,\qquad
+ \mathrm{II}_y(e,e)\le C\alpha/\ell_- .
+\end{equation}
+Use the graph at $y$ in the direction $e$. If the tangential
+lengths are $s_\pm$, specular reflection says
+\[
+ f(-s_-)/s_-=f(s_+)/s_+=\alpha/\sqrt{1-\alpha^2}.
+\]
+Both chords are short together by \eqref{eq:chord} and comparability
+of the endpoint incidences. At the \emph{same} scale $s$ the two
+ratios $f(\pm s)/s$ are comparable to $sH_s$ by the preceding
+argument, since reversing $e$ preserves $H_s$. It is nondecreasing
+in $s$, so equality of the ratios at $s_-,s_+$ makes the scales
+comparable. Also $\mathrm{II}_y(e,e)=f''(0)\le H_{s_-}$.
+This proves \eqref{eq:balance}. For chords bounded away from zero
+the required estimates follow by compactness, with any choice of
+$e$ at normal incidence.
+
+Let $\Pi_v$ be projection perpendicular to $v$. At $w=(y,v)\in M$
+give a variation $(\dot y,\dot v)$ the norm
+\[
+ \|(\dot y,\dot v)\|_w=|\Pi_v\dot y|+\ell(w)|\dot v|.
+\]
+It is a norm since $v$ is transverse. The differential of $B$ has
+uniformly bounded norm from $w$ to $Bw$. To prove this write
+$y'=y+\ell v$, $v'=R_{y'}v$, $n=n(y')$, and now let $\alpha=|v\cdot n|$.
+Then
+\[
+ U=\Pi_v\dot y'=\Pi_v\dot y+\ell\dot v,\qquad
+ \Pi_{v'}\dot y'=R_{y'}U .
+\]
+In the tangent plane at $y'$ write $\dot y'=t e+z$ with $z\perp e$
+and $e$ the tangential flight direction. Thus
+$|U|^2=\alpha^2 t^2+|z|^2$. The derivative of reflection is
+\[
+ \dot v'=R_{y'}\dot v-2(v\cdot\dot n)n-2(v\cdot n)\dot n,\qquad
+ \dot n=D n(y')\dot y' .
+\]
+The last term costs at most $C|U|$. For the middle one, \eqref{eq:balance} with $\ell_-=\ell$ and
+boundedness of the shape operator give
+\[
+ |v\cdot\dot n|\le |t|\mathrm{II}_{y'}(e,e)+C|z|
+                   \le C |U|/\ell .
+\]
+Multiplication by $\ell(Bw)\asymp\ell$ proves the claimed bound.
+In particular the factor $1/\alpha$ from the displacement along
+$e$ is always paired with curvature in that direction.
+
 \subsection{Complex neighborhoods of iterates}\label{sec:complex}
 
-Fix $q\le L$. Choose a large fixed $K_0$ and put $b_L=\exp(-K_0 L)$. On the connected
-compact cap $\mathcal C_L=\{w\in M:\alpha(w)\ge b_L\}$ all of the first $L$ incidences
-are at least $\exp(-C L)$ by comparability. The cap is connected because the base is the
-connected boundary of a convex body and every spherical cap fiber contracts to the
-inward normal. In local analytic coordinates, the components of
-\[
-F_q=B^q-\mathrm{id}
-\]
-taken in ambient position and velocity extend about every real center of $\mathcal C_L$
-to complex balls of radius $r_L=\exp(-C L^\kappa)$, with uniform upper bound.
+Fix $q\le L$. Choose a large constant $K_0$ and put $b_L=e^{-K_0 L}$.
+On the compact cap $\mathcal C_L=\{w\in M:\alpha(w)\ge b_L\}$
+the first $L$ incidences and chord lengths are all at least
+$e^{-C L}$ by \eqref{eq:chord} and incidence comparability.
+The cap is connected since the base is connected and the fibers
+contract to the inward normal. In fixed analytic charts the components of
+$F_q=B^q-\id$ in ambient position and velocity extend about each
+real center in $\mathcal C_L$ to complex balls of radius
+\begin{equation}\label{eq:radius}
+                 r_L=e^{-C_0 L}
+\end{equation}
+with a uniform upper bound. We justify the passage from the preceding
+real derivative estimate to this complex radius.
 
-Analytic graph charts and their defining functions have bounded holomorphic extensions
-with uniform margins on finitely many smaller charts. For a chord with terminal
-incidence $\alpha'$, the scalar incidence equation for its length has derivative of
-magnitude at least $c\alpha'$. In a complex length disc of radius $c_1\alpha'$ the
-linear term dominates the quadratic error on the circle. Varying the initial coordinates
-by $c_2(\alpha')^2$ preserves this domination if $c_2$ is small. The unique root in that
-disc is holomorphic by Rouché's theorem and the simple-root implicit function theorem,
-with derivative $O(1/\alpha')$ on a smaller disc of input coordinates. The reflected
-velocity has the same bound by the analytic normal formula. On nearby real inputs this
-is the physical root by convexity and \eqref{eq:chord}, decreasing the disc constants to
-keep it positive. Each step thus has an input radius at least $e^{-CL}$ and Lipschitz
-bound $e^{CL}$. Composing at most $L$ such steps gives $e^{-C'L^2}$ by keeping each
-deviation inside the corresponding input radius.
+Take a finite family of analytic charts with fixed margins and bounded
+holomorphic extensions, including defining functions and the normal.
+For a chord of terminal incidence $\alpha'$ the derivative of the
+incidence equation in length has magnitude at least $c\alpha'$.
+In a complex length disc of radius $c_1\alpha'$ the linear term
+dominates the quadratic error on the circle. Changing the input by
+at most $c_2(\alpha')^2$ preserves this domination for small $c_2$.
+Rouché's theorem and the implicit function theorem give a unique
+holomorphic root there. On real inputs it remains positive by
+\eqref{eq:chord}, hence is the physical next hit by convexity.
+Thus at each real point of the itinerary the coordinate map for
+one reflection extends to a ball of radius at least $e^{-C L}$
+and has second derivatives at most $e^{C L}$ on a smaller ball
+by Cauchy's estimate.
 
-In the positive-curvature case divide the equation $r(y+t v)=0$ by $t$ at the initial
-point on the wall. At tangency the quotient has nonzero length derivative $\nabla^2
-r(v,v)/2$, uniformly. The small positive chord is its analytic branch. Compactness hence
-gives a fixed analytic radius and fixed derivative bound for each step up to grazing,
-yielding $e^{-C'L}$. All chart changes have fixed bounds. The constants can be enlarged
-to ensure the radii are much smaller than $b_L$.
+Use the norms just constructed at the successive \emph{real centers},
+transferred to coordinate increments and extended to complex vectors
+by the same formula with Hermitian lengths. Relative to fixed chart
+norms the upper bound is constant and the lower bound is $e^{-C L}$
+since $|\Pi_v\dot y|\ge\alpha(w)|\dot y|$ on the tangent plane.
+The real differential has a fixed bound in consecutive norms, also
+after complexification. In those norms the Taylor remainder of a
+single step at an increment of size $t$ is bounded by $e^{C L}t^2$,
+including the coordinate norm changes. Hence for $t\le e^{-C_1 L}$
+with $C_1$ large, a step is defined and the new deviation is at most
+$C_2 t$, with $C_2>1$ fixed. Starting below $C_2^{-L}e^{-C_1 L}$
+keeps every step in its chart. This proves \eqref{eq:radius} after
+enlarging $C_0$, which we also take larger than $K_0$.
 
 There is a real point of the cap where $|F_q|\ge c e^{-K_0 L}$ for every $1\le q\le L$.
 Start with incidence $b_L$. By \eqref{eq:chord} and comparability the total length up to
@@ -2584,35 +3190,127 @@ the assertion simultaneously for all $q\le L$.
 
 \subsection{Small values on real balls}\label{sec:log}
 
+The next estimate explains the difference between the two rates.
+For bounded analytic functions the cost of moving to a neighboring
+ball can be proportional to the logarithm already accumulated.
+A valency bound makes the additional cost independent of that logarithm.
+
 \begin{lemma}\label{thm:log}
-If a real-valued $f$ on the real unit ball extends holomorphically with modulus at most
-one to the complex ball of radius 5, and $|f(0)|\ge e^{-H}$, $H\ge1$, then
+Let $f$ be holomorphic of modulus at most one on the complex ball
+of radius $10$ in $\mathbb C^m$, with $f(0)\ne0$. Put
+$H=\log(1/|f(0)|)$, $J(x)=\log(1/|f(x)|)$. On the real unit ball
 \[
-\int_{|x|\le1}\log(1/|f(x)|)\,dx\le C H .
+ \int_{|x|\le1} J(x)\,dx\le C_m(1+H).
 \]
+Suppose in addition that each restriction $z\mapsto f(zv)$,
+$v\in S^{m-1}$, is constant or takes almost every complex value
+at most $p$ times on $|z|<9$, $p\ge1$. Then
+\begin{equation}\label{eq:additive}
+ \int_{|x|\le1}(J(x)-H)_+\,dx\le C_m p .
+\end{equation}
 \end{lemma}
 \begin{proof}
-Restrict to a radial interval $[0,1]$. The order $k$ interpolation remainder at 0 using
-$k$ distinct real nodes has magnitude at most $3^{-k}$ by Cauchy's estimate and the
-divided difference remainder. Indeed the disc of radius $3$ about each point of $[0,1]$
-lies in the disc of radius $5$, so the $k$th derivative is at most
-$k!\,3^{-k}$ in modulus and the product of the node distances
-from zero is at most one. Choose $k=\lceil 3(H+1)\rceil$. If $|f|\le e^{-v}$ on a set of
-length $l>0$, choose $k$ ordered nodes separated by $l/(2k)$. The sum of absolute
-Lagrange coefficients at zero is at most
+Write $g(z)=f(zv)$, $M_j=\max_{|z|\le j}|g(z)|$ and
+$D=\log(M_5/M_1)$. We first show that
 \[
-(2k/l)^{k-1}\sum_{j=0}^{k-1}1/(j!(k-1-j)!)\le (C/l)^{k-1}.
+ \int_0^1\log(M_1/|g(t)|)\,dt\le C(1+D).
 \]
-Thus $e^{-H}/2\le e^{-v}(C/l)^{k-1}$, giving $l\le\min(1,C' e^{-v/(C'H)})$. Integrate in
-$v\ge0$ and over radial directions. The radial Jacobian
-is bounded by one. Scaling gives the same estimate on a ball of radius
-$\varrho$ with a factor $\varrho^{m_0}$ in real dimension $m_0$.
+Interpolate at $k$ real nodes of $[0,1]$ and evaluate at a point
+$z_*$ where $|g(z_*)|=M_1$, $|z_*|\le1$. The contour formula
+for the error on $|z|=5$ bounds it by $(5/4)2^{-k}M_5$, since
+each factor $|z_*-t_i|/|z-t_i|$ is at most $1/2$. Choose
+$k=\lceil4(1+D)\rceil$. If $|g|\le M_1e^{-u}$ on a set of length
+$l>0$, take $k$ ordered nodes there separated by $l/(2k)$.
+The sum of the absolute Lagrange coefficients is at most
+\[
+ (4k/l)^{k-1}\sum_{i=0}^{k-1}\frac1{i!(k-1-i)!}
+ \le (C/l)^{k-1}.
+\]
+The error is less than $M_1/2$, so $l\le C'e^{-u/(k-1)}$.
+Integration over $u\ge0$ gives the claim. Since
+$M_1\ge e^{-H}$ and $D\le H$, polar integration proves the first
+assertion.
+
+For the second we recall the elementary valency argument for a
+Bernstein inequality, cf.\ \cite[\S\S~2.3 and 3]{RY}. For almost every $w$ with
+$|w|>M_1$, Jensen's formula for $g-w$ between radii $1$ and $8$
+bounds the increase of the circular mean of $\log|g-w|$ by
+$p\log8$. Average in the argument of $w$ at almost every radius
+$R>M_1$. The angular mean of $\log|a-w|$ is
+$\log\max(|a|,R)$, so the mean of $\log^+(|g|/R)$ on $|z|=8$
+is at most $p\log8$. Let $R\downarrow M_1$. The Poisson bound
+for this nonnegative subharmonic function on $|z|\le5$ gives
+$D\le(13/3)p\log8$. This also holds for constant slices.
+Now $(J(tv)-H)_+\le\log(M_1/|g(t)|)$. Integrate in polar
+coordinates, using $t^{m-1}\le1$, to obtain \eqref{eq:additive}.
 \end{proof}
+
+\paragraph{Counting values on an algebraic wall.}
+Take a square-free nonzero polynomial $G$ vanishing on $Y$.
+Choose local analytic graph charts by omitting one position and
+one velocity component, using the smooth wall and the unit sphere
+to make the charts, even where $\nabla G=0$. The regular points
+of $G$ are dense on the wall by the resultant argument below
+in Section~\ref{sec:nonconvex}, which uses no billiard theorem.
+The points where all $q+1$ marked positions are regular are
+therefore open dense in $M$, since each $B^i$ is a local
+diffeomorphism and position projection is open.
+
+Restrict a component of $F_q$ to a complex line in such coordinates
+inside the balls of \eqref{eq:radius}, leaving a fixed margin.
+We claim that on this disc the restriction is constant or has
+valency at most $C^q$ for almost every value. First take a line
+centered at one of the open dense points.
+
+Indeed take the line parameter and the two missing components as
+variables. At each step introduce a length $t$ and a new pair
+$(y',v')$, imposing the polynomial equations
+\[
+ \begin{split}
+ y'&=y+tv,\qquad G(y')=0,\\
+ (n'\cdot n')(v'-v)&=-2(v\cdot n')n',\qquad n'=\nabla G(y').
+ \end{split}
+\]
+All products are complex bilinear. After adjoining the equation
+that the selected component equals a specified value we have a
+square system in $3+(2d+1)q$ variables of bounded degree.
+The initial equations are $G(y)=0$ and $v\cdot v=1$.
+At the center these determine the omitted coordinates with
+invertible Jacobian, as does each subsequent block for its new variables. For the length the derivative is $\nabla G(y')\cdot v$,
+and for reflection the denominator is $n'\cdot n'$. All the polynomial identities continue holomorphically from the
+real chart. The determinants are nonzero at the center by
+transversality and regularity there. Their zeros on the line are
+isolated, and we exclude the countably many values attained there. For a nonconstant slice and a
+regular value the last equation has nonzero derivative along the
+branch. Its solutions there are therefore nonsingular isolated
+solutions of the square system. The exceptional critical values
+have area zero.
+
+For completeness, a square system in $b$ variables of degrees
+less than $D_0$ has at most $D_0^b$ nonsingular solutions. Add
+$\tau X_i^{D_0}$ to equation $i$. Every finite selection of
+nonsingular solutions persists for small nonzero $\tau$.
+The quotient by the perturbed equations is spanned by the
+$D_0^b$ monomials with individual powers below $D_0$, by reduction
+of total degree. Evaluation on distinct solutions is onto by
+polynomial interpolation. This proves the bound even if the original
+system has other components. It gives the asserted $C^q$ uniformly
+in the line and the iterate. To remove the restriction on the
+center, translate the line to nearby regular centers in the same
+complex chart. If a value had more than $C^q$ distinct preimages
+on a nonconstant limiting slice, surround a finite selection by
+disjoint discs compactly inside the slice. By Rouché's theorem
+every sufficiently close slice would take every value in a small
+open disc about that value in each of these discs. This contradicts
+the almost-everywhere bound. Thus even singularities of the
+polynomial equation cost no extra factor.
 
 \subsection{Propagation along a connected cap}\label{sec:cap}
 
 Choose a component of $F_q$ with the indicated lower bound up to a dimensional factor at
-the witness, and divide it by a uniform upper bound, calling the result $f$. For
+the witness. Divide it by $e$ times a uniform upper bound, taken
+at least one, on all the complex balls. Call the result $f$, so
+$J=\log(1/|f|)\ge1$. For
 $\varrho=c r_L$ the preceding local estimate holds in uniformly comparable coordinate
 balls around every point of the cap. In particular, from a point with $\log(1/|f|)\le H$
 it bounds the integral of that logarithm in an ambient metric ball of radius $\varrho$
@@ -2630,9 +3328,9 @@ the cap with logarithm at most $C' H$, by the volume lower bound. Propagating al
 spanning tree and integrating over the covering balls gives
 \[
 \int_{\mathcal C_L}\log(1/|f|)\,d{\rm vol}
-                        \le \exp(\exp(C L^\kappa)).
+                        \le \exp(\exp(C L)).
 \]
-Indeed, the initial $H$ is $O(L+1)$. With $N\le\exp(C L^\kappa)$
+Indeed, the initial $H$ is $O(L+1)$. With $N\le\exp(C L)$
 net points the maximum propagated bound is $O((L+1)(C')^N)$, and
 the sum of the volumes of the covering balls is bounded.
 Taking the normalizing upper bound at least one, we have
@@ -2640,9 +3338,26 @@ $\log(1/|f|)\ge\log(1/\eta)$ on $|F_q|\le\eta$.
 Consequently, for $\eta$ small,
 \begin{equation}\label{eq:logball}
 \mu\{y'\in \mathcal C_L: |F_q(y')|\le\eta\}
-       \le \frac{C\exp(\exp(C L^\kappa))}{\log(1/\eta)}.
+       \le \frac{C\exp(\exp(C L))}{\log(1/\eta)}.
 \end{equation}
 Here $d\mu=\alpha\,dS_y\,dS(v)$ has bounded density in position and velocity coordinates.
+
+For an algebraic wall use \eqref{eq:additive} on each
+coordinate ball, scaled from radius $\varrho$ up to fixed chart
+factors. If a point in the current small ball has $J\le H$, then
+the integral of $(J-H)_+$ over the neighboring small ball in the
+cap is at most $C C_3^q\varrho^{\dim M}$. Its volume lower bound
+therefore gives a point with $J\le H+C_4^q$. The coefficient of
+$H$ is exactly one. Starting from the same witness we obtain a
+bound $O(L+1)+NC_4^q\le e^{C L}$ along the tree. One further
+application of \eqref{eq:additive} and summation over the covering
+balls gives
+\begin{equation}\label{eq:alglog}
+ \mu\{w\in\mathcal C_L: |F_q(w)|\le\eta\}
+ \le \frac{C e^{C L}}{\log(1/\eta)} .
+\end{equation}
+This proof uses only the degrees and regularity of the incidence
+equations, with no separation estimate for their coefficients.
 
 \subsection{Passage back to the interior}\label{sec:finish}
 
@@ -2659,16 +3374,163 @@ $\log(1/(C L \varepsilon))\ge(\beta/2)\log\lambda$ for all sufficiently
 large $\lambda$ and $L\le\log\lambda$. Adding the collar loss and summing $q\le L$ in
 \eqref{eq:dynamic} bounds the normalized remainder by
 \[
-C/L + C L\,\exp(\exp(C L^\kappa))/\log\lambda
+C/L + C L\,\exp(\exp(C L))/\log\lambda
 \]
 whenever $L\le\log\lambda$ and $\lambda$ is large. Take $L=\lfloor
-c(\log\log\log\lambda)^{1/\kappa}\rfloor$ with sufficiently small $c>0$. Indeed, take $C
-c^\kappa<1/2$. Then
+c\log\log\log\lambda\rfloor$ with sufficiently small $c>0$. Indeed, take $Cc<1/2$. Then
 \[
-\exp(\exp(C L^\kappa))\le \exp((\log\log\lambda)^{1/2})
+\exp(\exp(C L))\le \exp((\log\log\lambda)^{1/2})
  =o\bigl((\log\lambda)/L^2\bigr).
 \]
-This proves \eqref{eq:analytic} and completes the proof of Theorem~\ref{thm:D}.
+This proves \eqref{eq:analytic}. With \eqref{eq:alglog} the second
+error is $C L\exp(C L)/\log\lambda$. Taking
+$L=\lfloor c\log\log\lambda\rfloor$ with $Cc<1/2$ proves
+\eqref{eq:algebraic} in the convex case.
+For fixed $L$ one can also let $\eta\downarrow0$ in
+\eqref{eq:logball}. Taking a countable union over $L$ gives
+\eqref{eq:pm} for analytic convex tables without \cite{PW}.
+Consequently the qualitative conclusions of Theorems~\ref{thm:A},
+\ref{thm:B} and~\ref{thm:E} in this class are independent of
+both companion inputs.
+
+\subsection{Algebraic walls without convexity}\label{sec:nonconvex}
+
+We now prove \eqref{eq:algebraic} whenever a nonzero polynomial
+vanishes on $Y$. A line may have several candidate next hits. Instead
+of propagating an estimate across the set where the first hit changes,
+we admit all transverse choices at once. The price is the use of
+\cite[Theorem B]{PW} for local mirrors. We need only its assertion
+that a transverse reflection branch which is the identity on an open
+set of oriented lines has zero action
+$\sum_{i=1}^q (u_{i-1}-u_i)\cdot P_i$. Alternatively, an open
+identity with positive closing length would supply the tests of
+Section~\ref{sec:test} at every order.
+
+\paragraph{A uniform volume estimate.}
+Fix a degree bound $D$. Let $G_c$ range over polynomials of degree
+at most $D$ with coefficient vector $c$ in the closed unit cube
+in the sup norm. Fix $1\le q\le L$ and an integer $H\ge L\ge2$.
+Use coordinates $w=(x,\widehat u_0)$ omitting one component of the
+initial direction, with fixed sign and square at least $1/d$ for
+that component. Define $A_{c,\varepsilon}$ in these $m=2d-1$
+coordinates by existence of a path satisfying
+\begin{equation}\label{eq:pathbox}
+\begin{aligned}
+ &P_0=x,\quad P_{i+1}=P_i+t_i u_i,\quad |u_i|=1,\quad
+ H^{-1}\le t_i\le H &&(0\le i\le q),\\
+ &G_c(P_i)=0,\quad N_i=\nabla G_c(P_i),\quad
+ |u_{i-1}\cdot N_i|\ge H^{-1} &&(1\le i\le q),\\
+ &|N_i|^2(u_i-u_{i-1})=-2(u_{i-1}\cdot N_i)N_i &&(1\le i\le q),\\
+ &|P_{q+1}-x|^2+|u_q-u_0|^2\le\varepsilon^2 .
+\end{aligned}
+\end{equation}
+All positions lie in $[-H,H]^d$. We claim, with $C>1$ depending
+only on $d,D$, that
+\begin{equation}\label{eq:pathvolume}
+ |A_{c,\varepsilon}|\le C^q H^C\varepsilon^{1/C^q}
+ \qquad(0<\varepsilon\le1).
+\end{equation}
+
+First $A_{c,0}$ has measure zero for every $c$. At an exact solution
+the first $q$ lengths are successively determined on a local analytic
+branch by transversality. The final free length is immaterial for the
+map on lines. Countably many such neighborhoods cover the solutions.
+Positive measure would force the analytic line displacement on one
+connected chart to vanish identically, by the zero-set property of
+real analytic functions. The initial state projects submersively
+onto oriented lines, and each chosen intersection locally depends
+only on that line. Thus we have an identity germ at an exact
+solution. Its action telescopes to $\sum_{i=0}^q t_i>0$, a
+contradiction. This reasoning permits singularities elsewhere on
+the polynomial zero set.
+
+Next test whether \emph{some} coefficient vector admits a closed
+ball of radius $2^{-b}$ in $A_{c,\varepsilon}$, $b\ge0$ integral.
+Writing $\mathcal P$ for the path constraints with auxiliary variables
+$\xi$, the test is
+\[
+ \exists c,z\quad \forall w\quad \exists\xi\quad
+ \bigl(|w-z|^2>2^{-2b}\ \lor\
+              \mathcal P(c,w,\xi,\varepsilon)\bigr),
+\]
+with $c$ in its cube and $z\in[-H,H]^m$. For fixed $q,H,b$ the
+feasible errors are bounded away from zero. Otherwise pass to limits
+of coefficients and centers. For each fixed offset in the closed
+ball about zero take a further subsequence of the bounded path data.
+Closedness gives the whole ball at zero error for the same limiting
+coefficients. The path subsequence may depend on the offset.
+
+Quantifier elimination \cite[Theorem~2.27]{Basu} gives at most
+$C^q$ integer polynomials in the error, of degrees at most $C^q$
+and coefficient bit lengths at most $C^q(1+b+\log H)$. Indeed
+only the innermost block grows, with $O_{d,D}(q)$ variables.
+After clearing denominators replace weak inequalities in the path
+by equations with square slack variables, then sum squares of
+the equations. This keeps the number and degrees of the input
+polynomials bounded and their bit lengths $O_{d,D}(1+b+\log H)$,
+since $q\le H$. The coefficients of the wall are quantified
+variables throughout. A positive lower endpoint, if present, is
+a root of a nonzero output polynomial. Removing any power of the
+variable and comparing the constant term with the remaining terms
+gives
+\[
+ \varepsilon\ge 2^{-C^q(1+b+\log H)} .
+\]
+Taking a dyadic radius between one quarter and one half of the
+inradius $\rho$ when $0<\rho\le1$ gives
+$\rho\le C H^C\varepsilon^{1/C^q}$. For $\rho>1$ use $b=0$
+and $\rho\le C H$, increasing the power of $H$.
+
+Finally eliminate just the path variables, keeping $c,w,\varepsilon$
+free. The number and degrees of the resulting polynomials are
+again at most $C^q$. After specialization discard identically zero
+polynomials. Off the remaining zero sets all signs are locally
+constant, so these sets cover the boundary. The compact projection
+lies within distance $\rho$ of its boundary. Wongkew's tube estimate
+\cite[Main Theorem]{Wong} bounds the volume for each such zero set
+in a ball of radius $O_m(H)$ by
+$C_m\sum_{j=1}^m(C^q\rho)^j H^{m-j}$.
+This also gives nullity for empty interior by taking the tube
+radius down to zero. Using $\rho\le C H$ proves \eqref{eq:pathvolume}.
+
+\paragraph{Singular defining equations.}
+Replace the given polynomial by its square-free part $G$ and
+normalize the coefficient vector. For some $\theta>0$,
+\[
+ |\{y\in Y:|\nabla G(y)|\le t\}|_Y=O(t^\theta) .
+\]
+Indeed, near any point write the wall as a smooth graph in a
+transverse direction where the top homogeneous part of $G$ does
+not vanish. In these coordinates $G$ has constant nonzero leading
+coefficient in the vertical variable. Its resultant with its vertical
+derivative is a nonzero polynomial of the base variables by
+square-freeness. The polynomial Bezout identity for the resultant,
+evaluated on the graph, bounds its modulus by $C|\nabla G|$ on a
+smaller compact patch. A nonconstant polynomial of degree $k$ has
+sublevel volume $O(t^{1/k})$ there by slicing along a direction
+with nonzero constant $k$th derivative as in
+Section~\ref{sec:slicing}. A nonzero constant causes no loss.
+A finite cover proves the assertion.
+
+Choose an integer $K>2$ with $K\theta\ge2$. Discard paths hitting
+this exceptional wall set for $t=L^{-K}$ before time $L$.
+Restricting the disjoint images in Lemma~\ref{thm:imp} to those
+hits costs $O(Lt^\theta)=O(1/L)$. After the collar deletion,
+$|u_{i-1}\cdot\nabla G|\ge L^{-K-1}$ since the gradient is normal.
+The first and last lengths are at least $1/(2L)$ for
+$\varepsilon\le1/(2L)$ by the initial wall distance, and intervening
+lengths are at least $c_\Omega/L$. Thus $H=L^{K+2}$ suffices for
+all large $L$. The direction charts have bounded density. Summing
+\eqref{eq:pathvolume} in \eqref{eq:dynamic} gives
+\[
+ C_\Omega/L+C_\Omega L^{C_\Omega} C^L
+                  \exp(-\beta\log\lambda/C^L)
+\]
+as a bound for the normalized remainder, with dependence also on
+the fixed spectral data. Taking $L=\lfloor c_0\log\log\lambda\rfloor$
+with $c_0\log C<1/2$ proves the assertion. For example the region
+inside an ellipsoid with a strictly interior closed ball removed
+is covered by taking the product of the two quadratic equations.
 
 \section{The local spectral function}\label{sec:pointwise}
 
@@ -2783,7 +3645,9 @@ In particular \eqref{eq:source} and the choice of $b_0$ give
 
 \subsection{Removing the loop directions}\label{sec:noloop}
 
-Now fix $x\in\Omega_*$ from Section~\ref{sec:loops}. Given $T>s$
+Now fix any $x$ where almost every direction has a regular complete
+orbit without spatial returns in either direction. This includes
+$\Omega_*$ from Section~\ref{sec:loops}. Given $T>s$
 and $\eta>0$, select a compact set of good directions with complement
 of sphere measure less than $\eta$. On these directions both signs
 of the orbit are regular and avoid $x$ up to arclength $5T$ after
@@ -2796,6 +3660,11 @@ between $4T$ and $5T$. Transversality and compact clearance between
 hit neighborhoods give stability up to that time, including continuity
 of position across a hit. Use a finite subcover, shrinking patches
 to have compact closure in these regular neighborhoods.
+The same separation, decreased by a fixed factor, holds if both
+the source and the target move from $x$ to the same nearby point.
+We choose $K$ above to contain a closed neighborhood of $x$.
+Once $T,\eta$ are fixed all the following estimates are uniform
+for the source in a sufficiently small such neighborhood.
 
 Take a smooth angular cutoff $\beta$ supported there, $0\le\beta\le1$,
 equal to one on the compact set. Choose $\theta$ as in
@@ -2830,13 +3699,9 @@ many patches give uniform lower incidence and clearance bounds.
 Outside overlaps the centers stay away from $U_x$, and within them
 both centers stay close to the wall. All profile seminorms at any
 fixed expansion order are bounded independently of $h$ by the
-finite iteration in Section~\ref{sec:seminorms}. For Robin data the
-unnormalized operator in \eqref{eq:scaled} gains
-$i h\sigma\sqrt{1+|\dif\phi|^2}$ on the graph. This enters at
-order $\delta^2$ and leaves the leading inverse unchanged. A lift
-$r\chi(r)g_N$ has zero trace and prescribed inward derivative, so
-also corrects the Robin mismatch in inward units. Each patch uses
-only one boundary condition. Taking the Taylor order arbitrarily
+finite iteration in Section~\ref{sec:seminorms}. The mixed boundary construction
+already includes the Robin term and the corresponding lift.
+Taking the Taylor order arbitrarily
 large absorbs the fixed derivative losses, the lift and the factor
 $T/h$ in Duhamel. Rapid spatial decay of each trial wave proves the
 estimate. This uses the spatial construction before the
@@ -2860,41 +3725,213 @@ Cauchy--Schwarz for $|J|$ bounds the mixed pairing by
 $\langle |J|f_g,f_g\rangle^{1/2}\langle |J|f_r,f_r\rangle^{1/2}$.
 Thus the upper limit for $f_{b_0,h}=f_g+f_r$ is at most
 $C/T+C_s(\sqrt\eta+\eta)$, independently of the cutoff derivatives.
-Let $\eta\downarrow0$ at fixed $T$, then $T\to\infty$.
-By \eqref{eq:fixedlocal} at $s$ the smoothed mass is
-$\omega_d+O(h^2)$. Equation \eqref{eq:source} proves \eqref{eq:local}
-because $d\ge2$.
+For each fixed
+$T,\eta$ the same upper bound applies to the joint upper limit as
+$h\downarrow0$ and the source tends to $x$, since the two cutoffs
+in momentum can be kept fixed in the chosen neighborhood.
+Let $\eta\downarrow0$ at fixed $T$, then $T\to\infty$. By
+\eqref{eq:fixedlocal} at $s$ the smoothed mass is
+$\omega_d+O(h^2)$. Equation \eqref{eq:source} proves the joint
+limit and \eqref{eq:local}, since $d\ge2$. The weighted law up
+to the wall was proved in Section~\ref{sec:transfer} by trace
+subtraction. In particular it does not require an integrable majorant
+for the pointwise error as $x$ approaches $Y$.
 
-\subsection{Integration up to the boundary}\label{sec:collarweight}
+\subsection{A maximal estimate on interior compact sets}\label{sec:rms}
 
-For an interior weight, \eqref{eq:local} and \eqref{eq:compactlocal}
-give \eqref{eq:weighted} by dominated convergence. For a smooth
-nonnegative weight $\psi$ up to the wall, let $R_\psi$ be the
-left side of \eqref{eq:weighted} minus the two displayed terms.
-We claim
-\begin{equation}\label{eq:collarweight}
- \limsup_{h\downarrow0} h^{d-1}|R_\psi(h^{-1})|
-       \le C_{s_0}\int_\Omega\psi\,dx ,
+We prove \eqref{eq:rms}. The angular cutoff in the preceding argument
+cannot simply be fixed for a growing time. Directions may also
+interfere in the sharp projector. We group them according to the
+time for which they can be followed and estimate a pair at the shorter
+of its two times. The resulting square root of the exceptional
+measure is the reason for using a moment strictly larger than two.
+
+\paragraph{Near loops.}
+The volume bound \eqref{eq:pathvolume} remains true if the last
+inequality in \eqref{eq:pathbox} is replaced by
+$|P_{q+1}-x|\le\varepsilon$. Only the zero-error argument changes.
+On any local branch eliminate $t_q$ by the projection of
+Section~\ref{sec:loops}. Positive measure of exact solutions on
+the branch would force $F_q$ of that section to vanish identically
+on a connected open patch containing an exact solution. Identity
+\eqref{eq:loopform} applies to the chosen transverse germs even
+without first hits. Thus $D_vu_q[V]=V$ and $u_q=\pm v$ throughout
+the patch. The minus sign cannot persist on an open set.
+The branch therefore returns the oriented line, again contradicting
+positive action by \cite[Theorem B]{PW}. This use of the companion
+applies also to the maximal estimate on convex algebraic tables.
+
+Fix $K\Subset\Omega$ and the short time $s$ of
+Section~\ref{sec:fixedlocal}, decreasing it below one. Set
+\[
+ L=\lfloor c\log\log(1/h)\rfloor,\qquad
+ a=L^{-4},\qquad \varepsilon=h^{1/12}.
+\]
+Apply the collar test \eqref{eq:collar} with this $a$ on
+$[-6L-D,6L+D]$, at cost $O(L^{-7})$. On the same interval exclude
+hits with $|\nabla G|\le L^{-k}$ for a fixed integer $k$ with
+$k\theta\ge8$, using the wall sublevel exponent of
+Section~\ref{sec:nonconvex}. This too costs $O(L^{-7})$.
+To cover every frequency with this integer $L$ at once, put
+$\varepsilon_L=\exp(-e^{L/c}/12)\ge\varepsilon$.
+Exclude spatial returns within $2\varepsilon_L$ of $x$ after one to
+$L$ hits in either direction on this interval. For the remaining
+collar and gradient restrictions the modified path estimate applies
+with $H=L^{k+10}$, since the first and last lengths are bounded
+below by half the distance of $K$ to the wall. Summing over $q$
+and reversing the initial direction as needed gives cost $O(L^{-7})$
+for small fixed $c$, since $e^{L/c}/C^L$ then grows exponentially
+in $L$. Include nonregular paths in these exclusions. Call their
+union $B_L\subset K\times S^{d-1}$, so $|B_L|=O(L^{-7})$.
+
+\paragraph{One exceptional-set bound for all frequencies.}
+Fix $2<p<3$. The impact count $f$ in a unit time interval belongs
+to $L^p(X)$. Indeed repeat Lemma~\ref{thm:cost} with charge one.
+The suspension function $1/\ell$ has finite $p$th moment since
+$\int_M\ell^{1-p}\,d\mu$ is bounded near grazing by a constant
+times $\int_0^{1/2}\alpha^{2-p}\,d\alpha$. The first hit costs one,
+and Minkowski's inequality controls the integral on the unit interval.
+
+Let $U$ be the time-one map. The maximal average
+$Mf=\sup_{n\ge1}n^{-1}\sum_{j=0}^{n-1}f\circ U^j$ belongs to
+$L^p$ as well. For clarity, let $M_N$ truncate the supremum at
+$N$ and $F$ be the maximum of zero and the first $N$ partial
+sums of $f-t$, $t>0$. On $\{M_N f>t\}$ we have
+$f-t\ge F-F\circ U$, and off this set $F=0$. Integration gives
+$t|\{M_N f>t\}|\le\int_{\{M_N f>t\}} f\,dL$ by invariance.
+Multiply by $p t^{p-2}$ and integrate to get
+$\|M_N f\|_p^p\le p/(p-1)\int f(M_N f)^{p-1}\,dL$.
+Hölder and monotone convergence prove the claim. Including the
+reverse flow gives a nonnegative $Z\in L^p(X)$ such that the
+impact count in either direction through length $5T$ is at most
+$C_s T Z$ for every $T\ge s$, by rounding up to an integer.
+Time intervals may be taken half-open, counting the terminal hit.
+
+For $s\le T\le L$ let $G_T$ consist of data outside $B_L$ with
+at most $L$ hits in each direction through length $5T$.
+Write $B_L(x)$ and $G_T(x)$ for angular sections. The function
+\[
+ A_K(x)=1+\int_{S^{d-1}} Z(x,v)^p\,dS(v)
+                  +\sum_{L\ge L_0} L^p |B_L(x)|
+\]
+is integrable on $K$ by the preceding bounds. Markov's inequality
+on each sphere gives, simultaneously for all large $L$ and all
+these times,
+\begin{equation}\label{eq:goodmass}
+ |S^{d-1}\setminus G_T(x)|\le C_s A_K(x)(T/L)^p
 \end{equation}
-with a common constant. Indeed $d\varpi_h^\psi$ is positive.
-Repeat the interval estimate of \eqref{eq:localstep} at $s_0$ using
-the first line of \eqref{eq:short}. For each fixed interval the
-mass times $h^{d-1}$ has upper limit bounded by
-$C\mathcal A'(1)/s_0$. The boundary density disappears in this limit.
-The bounds throughout the band may depend on the fixed weight.
-The tails are negligible by the coarse count and
-$d\varpi_h^\psi\le\|\psi\|_\infty\,d\varpi_h^1$. Thus the common
-bound survives summation. The second line of \eqref{eq:short}
-accounts for both main terms with scaled error $o(1)$, proving
-\eqref{eq:collarweight}.
+for almost every $x$. Indeed the count bound is simultaneous on
+a conull set of rays, and the exclusions involve only countably
+many integer scales.
 
-Multiply $\psi$ by a smooth cutoff between zero and one, equal to
-one near $Y$ and supported in $r<2\varepsilon$. Apply
-\eqref{eq:collarweight} to this product and the interior result to
-the difference. The right side for the product is $O_\psi(\varepsilon)$.
-Take $h\downarrow0$ first and then $\varepsilon\downarrow0$. Adding
-constants to the real and imaginary parts and using linearity gives
-\eqref{eq:weighted} for complex weights.
+\paragraph{Uniformity under angular smoothing.}
+At fixed $x$, every direction within $2h^{1/6}$ of $G_T(x)$
+can be followed in both signs up to length $4T$ with spatial
+separation at least $\varepsilon$ from $x$ on $[s,4T]$.
+We detail the margins. Extend the reference itinerary to a
+point in $(9T/2,5T)$ at distance at least $c_1 a^2$ in arclength
+from any hit. This is possible since $L a^2=o(s)$.
+On a flight of bounded length the derivative of the next
+intersection equation in length has modulus at least $a$ at
+the hit. In an interval of radius $c_2a^2$ about the hit it
+retains its sign and modulus at least $a/2$. Perturbations of
+position and direction by $o(a^3)$ therefore give a unique nearby
+root with error at most $C/a$ times the perturbation. Reflection
+and updating elapsed length cost at most the same factor up to
+constants. Outside these hit intervals the distance from the wall
+is at least $c_3a^3$ by Section~\ref{sec:collar}, taking $c_2<c_1/2$.
+Thus there is no earlier hit. Inductively all accumulated errors
+are bounded by
+\[
+ 2h^{1/6}(C/a)^{L+2}=h^{1/6-o(1)}=o(\varepsilon).
+\]
+Here lengths on corresponding flights may be compared by linear
+rescaling between their endpoints, with the terminal arclength
+fixed. At equal times the extra position error is bounded by the
+time discrepancy by unit speed. Incidences stay above $a/2$,
+and clearance outside slightly enlarged hit intervals is still
+at least a constant times $a^3$. Before the first impact use
+straight flight for the separation from $x$. The estimates also
+hold on the closure of the smaller $h^{1/6}$ neighborhood.
+
+Let $\chi_T(x,v)$ be the angular smoothing of $\mathbf1_{G_T(x)}$
+by a nonnegative rotation-invariant kernel of mass one supported
+at distance at most $h^{1/6}$. One may normalize a fixed smooth
+bump in $|v-w|^2/h^{1/3}$. Angular derivatives of order $j$ are
+$O_j(h^{-j/6})$, and the smoothing preserves angular integrals.
+The sets $G_T$ are nested, so the cutoffs decrease with $T$.
+
+Take $T_j=2^j s$ for $0\le j\le J$, with $T_J\le L<2T_J$.
+Split $b_0$ of Section~\ref{sec:source} into the following symbols,
+listed with their available times:
+\[
+\begin{array}{ll}
+ b_0(1-\theta\chi_{T_1}) &s,\\
+ b_0\theta(\chi_{T_j}-\chi_{T_{j+1}}) &T_j,\quad 1\le j<J,\\
+ b_0\theta\chi_{T_J} &T_J .
+\end{array}
+\]
+Here $\theta$ is the fixed radial cutoff of Section~\ref{sec:noloop}.
+Write $b^{(j)}$ for the rows, starting at zero, $f_j=f_{b^{(j)},h}$
+and $m_j(x)=D_{b^{(j)}}(1)$. Then $\sum_j m_j\le C$ and
+\begin{equation}\label{eq:masses}
+ m_j(x)\le C A_K(x)(T_j/L)^p .
+\end{equation}
+For $j<J$ this follows from \eqref{eq:goodmass} at $T_{j+1}$
+and $0\le\chi_T\le1$. For the final row use $T_J>L/2$.
+
+For any pair $i,j$, the spectral comparison \eqref{eq:agree}
+holds for their mixed matrix element up to $\min(T_i,T_j)$,
+with $O(h^N)$ for every fixed $N$, uniformly in the indices
+and $x$. At short times the same integration by parts works
+since each momentum derivative costs at most $O(h^{-1/6})$,
+also for the estimate with one time derivative. At longer times
+use the packet superposition of Section~\ref{sec:noloop} for
+either row. The truncation outside radius comparable to $\sqrt h$
+is rapid by integration by parts, gaining $h^{1/3}$ per step.
+At any fixed Taylor and seminorm orders the reflection construction
+costs at most $\exp(C_N L\log L)=h^{-o(1)}$ since there are at
+most $L$ hits of incidence at least $a/2$. Use overlaps of a
+sufficiently small constant times $a^2$, taking the terminal
+margin above into account. The clearance estimate controls all
+unpaired traces. On the ball of radius $\varepsilon/3$ about
+$x$ the propagated profiles have rapid decay by
+$\sqrt h/\varepsilon=h^{5/12}$, while the testing vector has
+rapid decay outside that ball. Arbitrarily high fixed expansion
+order absorbs the superposition factor. Negative times follow
+by interchanging the rows. These bounds need no derivatives in $x$.
+
+\paragraph{Summing the pairs.}
+For $T=\min(T_i,T_j)$ the smoothed pairing at $1/h$ thus equals
+its free sharp value up to $O(h^2)$ by the proof of
+\eqref{eq:fixedlocal}, using polarization. Indeed radial derivatives
+near the unit sphere are bounded independently of all angular
+cutoffs, and Fourier inversion costs at most a logarithm for
+the primitive away from zero. For either row $l=i,j$, the same
+argument for the density and the interval summation give
+\[
+ \langle |H-F_T|(1/h-P_h/h) f_l,f_l\rangle
+       \le C h(m_l+h)/T .
+\]
+On a fixed energy band about one the radial factors are constant,
+so $D_{b^{(l)}}(E)=E^{d/2-1}m_l$ there. Each interval of length
+$c'/T$ has mass at most $C h(m_l+h)/T$ by positivity, and the
+tail outside the band is rapidly decreasing. Cauchy--Schwarz
+therefore bounds the sharp pairing error by
+$C h\sqrt{(m_i+h)(m_j+h)}/T+O(h^2)$.
+After division by $h$ the error for $i\le j$ is at most
+$C\sqrt{A_K(x)}(T_i/L)^{p/2}/T_i+O(\sqrt h)$ by \eqref{eq:masses} and boundedness
+of $m_j$. Summing costs at most
+\[
+ \frac {C\sqrt{A_K(x)}} L\sum_{r\ge0}(r+1)2^{-r(p/2-1)}
+       +O((J+1)^2\sqrt h)=O(\sqrt{A_K(x)}/L).
+\]
+The free sharp pairings sum to $\omega_d$. Equation~\eqref{eq:source}
+therefore bounds the normalized error in \eqref{eq:rms} by
+$C\sqrt{A_K(x)}$ simultaneously for all sufficiently large
+frequencies. Bounded frequencies contribute a bounded function on
+$K$ by interior smoothness. This proves \eqref{eq:rms}, and a
+countable exhaustion gives the almost-everywhere assertion.
 
 \subsection{An exceptional point}\label{sec:ballcenter}
 
@@ -2946,10 +3983,12 @@ of variables the cylinder counts, and sums of squares the cube counts.
 The half-ball, cylinder and cube have edges and serve only to test
 normalizations.
 
-For Part~\ref{part:two} the checks include cubic matching of the two
-packet traces in four planar examples over the Gaussian rationals,
-a sign perturbation, rational chords, projection of the last flight,
-convex moments, divided differences and finite directional grids.
+For Part~\ref{part:two} the checks match packet traces through
+cubic order in four scalar planar examples and one two-component
+example with rotating Dirichlet and Robin rows over the Gaussian
+rationals. They include a sign perturbation, rational chords,
+projection of the last flight, convex moments, tangent graphs of
+even degrees two to ten, divided differences and finite directional grids.
 They also test the two-impact obstruction in small dimensions, dyadic
 bounds, exponent inequalities and rate inversion on model inputs.
 For Theorem~\ref{thm:orders} the tests enumerate short integer
@@ -2957,18 +3996,36 @@ relations and cyclic averages in finite ranges. In a planar hexagon
 they solve the flight equations over the rationals with tangent
 coordinate $\sqrt3 u$ and inward height
 $9u^2/8+513u^4/1024$. Both position and direction return through
-degree four with a nonzero fifth-order discrepancy. These finite
-examples leave the general orders, the companion theorems and the
-analytic estimates to the proofs.
+degree four with a nonzero fifth-order discrepancy. Closing the
+polygon instead gives unit edge directions through degree five
+and normal equations through degree four. At degree five the
+first and last normal equations fail. For the repeated diameters of Section~\ref{sec:orders}
+the scripts iterate the actual reflection law on three planar examples
+and on slices in dimensions three and four. They check first nonzero
+degrees seven, five and three, respectively. All the checks are finite
+examples. In particular they do not test the trace norm estimate
+\eqref{eq:nuclear} or certify \eqref{eq:pathvolume} or \eqref{eq:rms}. The general theorems, including the termination of the
+searches and all analytic estimates, rely solely on the proofs.
+
+\section*{Lean 4 formalization}
+\pdfbookmark[1]{Lean 4 formalization}{formalization}
+The accompanying Lean~4 development \texttt{TwoTermWeylLawLean} proves conditional implications for formal versions of Theorems~\ref{thm:A}--\ref{thm:E}, not an unconditional formalization of the paper. The common implication takes a bundle of twelve interface hypotheses, including a companion billiard obstruction from period nine onward, quantitative geometric estimates, spectral representations of the systems, and short-time, packet, and local spectral estimates. For clamped operators of differential order at least four and for the three additional plate problems, the development assumes a smoothed expansion with the prescribed boundary coefficient together with propagation and density bounds, and derives the sharp counting laws for smooth variational trial spaces. The common matrix statement is an abstract count transfer. A separate implication treats fixed scalar nonlocal Robin operators and their quantitative rates. Under additional vector realization, form, heat, and propagation hypotheses, a further implication yields arbitrary-rank weighted and projector trace-norm estimates uniform on fixed operator-norm balls, together with quantitative rates for each fixed problem.
+
+The development spans 1,504 library modules built on Lean~4 and Mathlib with zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}, and zero \texttt{unsafe} declarations in source. A standalone specification-gate and module-wide axiom sweep checks definitional equalities for the formal targets and operator families (including scalar and vector rate families) and verifies across all 21,122 non-unsafe project constant entries (21,064 distinct names) that only the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound} are used. The frozen source tree passes strict compilation with \texttt{lake --wfail build}, fresh-environment replays with \texttt{leanchecker --fresh} and \texttt{leanchecker-paranoid --fresh}, and independent checking of a zero-panic 21,018-root declaration export stream by the Rust typechecker \texttt{nanoda\_bin} (checking 113,707 declarations with zero errors and only those three axioms). These machine checks verify the internal conditional implications and axiom cleanliness; they do not prove the external analytic, microlocal, or geometric interface hypotheses, and definitional specification gates do not replace mathematical comparison with the prose manuscript.
 
 \section*{Author contributions and use of AI}
 \pdfbookmark[1]{Author contributions and use of AI}{contributions}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean~4 formalization, and manuscript drafting.
 
 \pdfbookmark[1]{References}{references}
 \begin{thebibliography}{CFLV}
-\small
-\setlength{\itemsep}{3pt plus 1pt minus 1pt}
+\small\sloppy
+\setlength{\itemsep}{0pt plus .3pt}
+\bibitem[Bas]{Basu}
+S. Basu,
+\href{https://www.math.purdue.edu/~sbasu/raag_survey2011_final-sep4-2014.pdf}{\emph{Algorithms in real algebraic geometry: a survey}},
+author's online text, Theorem~2.27.
+
 \bibitem[BPS]{BPS}
 D. Buoso, L. Provenzano and J. Stubbe,
 \href{https://arxiv.org/abs/1904.11877}{\emph{Semiclassical bounds for spectra of biharmonic operators}},
@@ -3020,6 +4077,11 @@ V. Ivrii,
 \href{https://doi.org/10.1007/978-3-030-30541-3}{\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications II}},
 Springer, Cham, 2019.
 
+\bibitem[JZ]{JZ}
+X. Jin and P. Zhang,
+\href{https://doi.org/10.1088/1361-6544/ac7701}{\emph{Birkhoff normal form and twist coefficients of periodic orbits of billiards}},
+Nonlinearity \textbf{35} (2022), no.~8, 3907--3943.
+
 \bibitem[Mel]{Mel}
 R. B. Melrose,
 \href{https://doi.org/10.1090/pspum/036/573438}{\emph{Weyl's conjecture for manifolds with concave boundary}},
@@ -3035,11 +4097,26 @@ R. B. Melrose and J. Sjöstrand,
 \href{https://doi.org/10.1002/cpa.3160350202}{\emph{Singularities of boundary value problems. II}},
 Comm. Pure Appl. Math. \textbf{35} (1982), no.~2, 129--168.
 
+\bibitem[MZ]{MZ}
+S. Merenkov and V. Zharnitsky,
+\href{https://doi.org/10.1088/0951-7715/25/7/1947}{\emph{Hausdorff dimension of three-period orbits in Birkhoff billiards}},
+Nonlinearity \textbf{25} (2012), no.~7, 1947--1954.
+
 \bibitem[PW]{PW}
 Q. Peng and P. Wu,
 \emph{Finite-Order Nondegeneracy and Measure-Zero Periodic Trajectories
 for Smooth Euclidean Billiards}, preprint, December 15, 2026,
-\DOI{10.5281/zenodo.25222946}.
+\DOI{10.5281/zenodo.25222791}.
+
+\bibitem[PWc]{Elastic}
+Q. Peng and P. Wu,
+\href{https://github.com/zxcipo753/coupled-lame-elasticity-two-term-weyl-law}{\emph{Two-Term and Pointwise Weyl Laws for Coupled Elasticity on Noncircular Algebraic Domains, Balls and Spherical Shells}},
+preprint (2026), \DOI{10.5281/zenodo.25227962}.
+
+\bibitem[RY]{RY}
+N. Roytwarf and Y. Yomdin,
+\href{https://doi.org/10.5802/aif.1582}{\emph{Bernstein classes}},
+Ann. Inst. Fourier (Grenoble) \textbf{47} (1997), no.~3, 825--858.
 
 \bibitem[SV]{SV}
 Yu. Safarov and D. Vassiliev,
@@ -3073,5 +4150,28 @@ Soviet Math. Dokl. \textbf{33} (1986), no.~1, 227--230.
 D. V. Vassilevich,
 \href{https://doi.org/10.1016/j.physrep.2003.09.002}{\emph{Heat kernel expansion: user's manual}},
 Phys. Rep. \textbf{388} (2003), nos.~5--6, 279--360.
+
+\bibitem[Vor]{Vor}
+Ya. B. Vorobets,
+\href{https://doi.org/10.1007/BF02110371}{\emph{On the measure of the set of periodic points of the billiard}},
+Math. Notes \textbf{55} (1994), no.~5, 455--460.
+
+\bibitem[Wei]{Weinreich}
+M. Weinreich,
+\href{https://doi.org/10.1016/j.aim.2025.110674}{\emph{Algebraic billiards in the Fermat hyperbola}},
+Adv. Math. \textbf{483} (2025), Paper No.~110674.
+
+\bibitem[Woj]{Woj}
+M. P. Wojtkowski,
+\href{https://doi.org/10.4310/jdg/1214455290}{\emph{Two applications of Jacobi fields to the billiard ball problem}},
+J. Differential Geom. \textbf{40} (1994), no.~1, 155--164.
+\bibitem[Won]{Wong}
+R. Wongkew,
+\href{https://msp.org/pjm/1993/159-1/pjm-v159-n1-p10-s.pdf}{\emph{Volumes of tubular neighbourhoods of real algebraic varieties}},
+Pacific J. Math. \textbf{159} (1993), no.~1, 177--184.
+\bibitem[WP]{Stokes}
+P. Wu and Q. Peng,
+\href{https://github.com/zxcipo753/stokes-buckling-two-term-weyl}{\emph{Sharp Two-Term Weyl Laws for the No-Slip Stokes and Clamped Buckling Problems}},
+preprint (2026), \DOI{10.5281/zenodo.25283918}.
 \end{thebibliography}
 \end{document}

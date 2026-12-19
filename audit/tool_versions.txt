@@ -1,0 +1,6 @@
+=== TOOL VERSIONS 2026-12-19T07:06:52Z ===
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Lake version 5.0.0-src+8ace68f (Lean version 4.37.0)
+Error: failed to open configuration file: Os { code: 2, kind: NotFound, message: "No such file or directory" }
+
+run with `-h` or `--help` for help

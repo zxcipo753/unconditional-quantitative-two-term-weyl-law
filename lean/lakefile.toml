@@ -1,0 +1,16 @@
+name = "TwoTermWeylLawLean"
+version = "5.1.0"
+keywords = ["math"]
+defaultTargets = ["TwoTermWeylLawLean"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "TwoTermWeylLawLean"

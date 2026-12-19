@@ -1,0 +1,4 @@
+CMD: lake env nanoda_bin checks/final_v51_clean/nanoda_config.json
+UTC_START: 2026-12-19T09:33:22Z
+EXIT_CODE: 0
+UTC_END: 2026-12-19T09:45:40Z
